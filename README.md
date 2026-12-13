@@ -2,21 +2,18 @@
 
 *if you know what I mean*
 
-My own model benchmark. I give each model the same prompt three times, then look at what it made. No scores. I just want to see which [MTA poster](tasks/poster/mta/prompt.md) I'd put on my wall.
+I am tired of the "slop" and design benchmarks. Who cares? So, I have made my own model benchmark. It's not really a benchmark, just a way for me to gague how good a model really is.
+### Getting Started
 
-### Run it
+Open this repo in [T3 Code](https://t3.codes) and tell an agent to run this benchmark. It *should* see the [AGENTS.md](AGENTS.md), and once your agent of choice is done, you can open [viewer/index.html](viewer/index.html) to look through the results. You don't even have to sell your data to Sam Altman, Dario Amodei, or Peter Thiel! Wow!
 
-Open this repo in T3 Code and tell an agent `run poster/mta`. Or say `run poster` for all the poster prompts. The agent follows [AGENTS.md](AGENTS.md).
-
-Open [viewer/index.html](viewer/index.html) locally to look through the results. No server needed.
-
-### What's where
+### Repository Structure
 
 ```text
 tasks/<task>/<subdivision>/
-  prompt.md   what I asked for
+  prompt.md   the prompt
   refs/       references
-runs/         what they made
+runs/         run artifacts to view
 viewer/
   index.html  the viewer
   results.js  list of trials
