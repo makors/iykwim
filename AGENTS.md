@@ -10,6 +10,8 @@ When I say "run `poster/mta`" (or "run `poster`" for all its prompts): for each 
 { task: "poster/mta", model: "fable-5.2", date: "2026-12-13", trial: 1, file: "runs/poster/mta/fable-5.2/1/poster.svg" },
 ```
 
+Most tasks need no special software. If a prompt names a skill, run that task on a machine that has the skill, one trial at a time. The `adobe-win` skill (Illustrator) is on the `agency` machine.
+
 | model | provider | provider model |
 | --- | --- | --- |
 | fable-5.2 | claudeAgent | claude-fable-5-2 |
