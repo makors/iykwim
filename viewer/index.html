@@ -173,7 +173,7 @@ function gallery() {
     const key = JSON.stringify([r.date,r.task,r.model]);
     runs.set(key,[...(runs.get(key) || []),r]);
   }
-  const promptLink = t => `<a href="../tasks/${esc(String(t).split('/').map(encodeURIComponent).join('/'))}.md" target="_blank" rel="noopener">Prompt &#8599;</a>`;
+  const promptLink = t => `<a href="../tasks/${esc(String(t).split('/').map(encodeURIComponent).join('/'))}/prompt.md" target="_blank" rel="noopener">Prompt &#8599;</a>`;
   let html = `<small>${byModel ? 'Model' : 'Task'} &nbsp; / &nbsp; ${choices.indexOf(selected)+1} of ${choices.length}</small>
     <div class="row"><label class="picker"><span>${esc(selected)}</span><select aria-label="Choose ${byModel ? 'model' : 'task'}">
       ${choices.map(v => `<option ${v === selected ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
