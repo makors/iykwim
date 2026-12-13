@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>iykwim</title>
+  <path fill="#fff" stroke="#090909" stroke-width="3" stroke-linejoin="round"
+    d="M24 4h16c14 0 22 9 22 23S54 50 40 50h-9L13 61l2-12C6 46 2 38 2 27 2 13 10 4 24 4Z"/>
+  <g fill="#090909">
+    <path d="M24 16c4 0 6 4 5 11s-4 11-8 11-6-4-5-11 4-11 8-11Z"/>
+    <path d="m35 17 17 8-1 5-18 7 1-8 10-2-10-3Z"/>
+  </g>
+</svg>
