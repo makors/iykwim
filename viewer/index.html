@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>iykwim</title>
+<style>
+:root { color-scheme:dark; --bg:#101010; --ink:#f2f1ec; --dim:#aaa9a5; --line:#323231; --signal:#ff7043; --mono:12px/1.5 Menlo,Consolas,monospace }
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--bg); font:15px/1.45 'Helvetica Neue',Helvetica,sans-serif }
+h1,h2,h3,p { margin:0 }
+h1 { font-size:25px; letter-spacing:-.075em; line-height:1 }
+h1::before { content:''; display:inline-block; width:21px; height:17px; margin-right:11px; transform:skew(-18deg); background:repeating-linear-gradient(90deg,var(--signal) 0 5px,transparent 5px 8px) }
+button,select,a { color:inherit; font:inherit; cursor:pointer; touch-action:manipulation }
+button,select { border:none; background:none; padding:0; min-height:44px }
+button:active { opacity:.65 }
+button:disabled { cursor:default; opacity:.45 }
+:focus-visible { outline:2px solid var(--signal); outline-offset:2px }
+a { text-underline-offset:4px }
+header { position:sticky; top:0; z-index:2; background:var(--bg); border-bottom:1px solid var(--line) }
+.bar,main { width:min(92%,1520px); margin:auto }
+.bar { display:grid; grid-template-columns:1fr auto 1fr; align-items:center }
+nav,.row,.actions,.switch { display:flex; align-items:center; gap:16px }
+nav { gap:30px }
+nav button,.actions { font-size:14px; color:var(--dim) }
+nav button { height:70px; position:relative }
+nav [aria-current=true] { color:var(--ink) }
+nav [aria-current=true]::after { content:''; position:absolute; bottom:-1px; height:2px; inset-inline:0; background:var(--signal) }
+main { padding:44px 0 90px }
+.row { justify-content:space-between; flex-wrap:wrap }
+small,figcaption,.count { font:var(--mono); color:var(--dim) }
+small { display:block; text-transform:uppercase; letter-spacing:.09em; margin-bottom:6px }
+h2,.picker { font-size:clamp(32px,4vw,56px); letter-spacing:-.055em; font-weight:500; line-height:1.14 }
+.picker { position:relative; display:flex; align-items:center; max-width:100%; gap:20px }
+.picker span, h3 { overflow-wrap:anywhere }
+.picker::after { content:''; width:.26em; height:.26em; border:solid var(--dim); border-width:0 2px 2px 0; transform:translateY(-20%) rotate(45deg); flex:none; margin-right:6px }
+.picker select { position:absolute; inset:0; width:100%; height:100%; opacity:0; font-size:16px }
+.picker:focus-within { outline:1px solid var(--signal); outline-offset:5px }
+.actions { flex-wrap:wrap; gap:12px }
+.switch { gap:0; background:#1d1d1c; border-radius:7px; padding:3px }
+.switch button { padding:0 13px; min-height:34px; border-radius:5px }
+.subs { flex-wrap:wrap; width:fit-content; margin-top:18px }
+.switch [aria-pressed=true] { background:#383836; color:var(--ink); box-shadow:0 1px 3px #0004 }
+section { margin-top:36px; border-top:1px solid var(--line); padding-top:20px }
+h3 { font-size:21px; font-weight:500; letter-spacing:-.035em }
+section .row { margin-bottom:16px; gap:6px 18px }
+section .row>div { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap }
+time { font:var(--mono); color:var(--dim) }
+time::before { content:''; display:inline-block; width:7px; height:7px; background:var(--signal); border-radius:50%; margin-right:10px }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px 16px }
+.compare { grid-template-columns:repeat(2,minmax(0,1fr)) }
+figure { margin:0; min-width:0 }
+figure h3 { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-bottom:12px }
+.shot { position:relative; background:#1c1c1b; height:min(41vw,65svh); overflow:hidden }
+.compare .shot { height:min(54vw,72svh) }
+.shot button { position:absolute; inset:0; width:100%; cursor:zoom-in }
+.shot button:focus-visible { outline-offset:-3px }
+img,iframe { display:block; width:100%; height:100%; object-fit:contain; border:0 }
+iframe { background:white }
+.shot :is(img,iframe) { pointer-events:none }
+figcaption { display:flex; gap:12px; padding-top:12px; align-items:baseline; flex-wrap:wrap }
+dialog { width:100%; height:100dvh; max-width:none; max-height:none; margin:0; border:0; background:#090909; color:var(--ink); padding:0 2vw 2vw }
+dialog[open] { display:grid; grid-template-rows:auto minmax(0,1fr) }
+dialog .row { padding:6px 0; font:var(--mono); overflow-wrap:anywhere }
+dialog button { font-size:24px; min-width:44px }
+.empty { display:grid; justify-items:center; align-content:center; text-align:center; min-height:calc(100svh - 220px); background:radial-gradient(ellipse closest-side at 50% 37%,#20201f,transparent) }
+.empty svg { width:min(100%,420px); margin-bottom:20px }
+.empty h2 { font-size:36px }
+.empty p { color:var(--dim); margin:12px 0 22px }
+code { display:inline-block; padding:12px 18px; font:14px Menlo,monospace; border:1px solid #383836; background:#1a1a19; border-radius:6px }
+code::before { content:'>'; color:var(--signal); margin-right:12px; user-select:none }
+@media (hover:hover) and (pointer:fine) {
+  button:not(:disabled):hover,a:hover { color:white }
+  .shot button:hover { box-shadow:inset 0 0 0 2px #ffffff80 }
+}
+@media (max-width:760px) {
+  .bar { grid-template-columns:1fr auto; padding-top:6px }
+  nav { grid-row:2; grid-column:1/-1; justify-content:space-between; gap:4px }
+  nav button { height:46px; font-size:13px }
+  main { padding:26px 0 60px }
+  section { margin-top:24px; padding-top:16px }
+  .grid { grid-template-columns:1fr }
+  .shot,.compare .shot { height:min(122vw,72svh) }
+  .switch button { min-height:42px; padding:0 10px }
+  figcaption { padding-top:8px }
+  .empty h2 { font-size:30px }
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <h1>iykwim</h1>
+  <nav aria-label="Browse results">
+    <button>Evolution</button><button>Tasks</button><button>Models</button>
+  </nav>
+</div></header>
+<main>
+  <div class="empty">
+    <svg viewBox="0 0 420 200" fill="none" aria-hidden="true">
+      <defs>
+        <pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V5" stroke="#50504d"/></pattern>
+        <g id="sheet"><rect width="105" height="146" fill="#191919"/><rect x="9" y="9" width="87" height="108" fill="url(#lines)" stroke="none"/><path d="M9 128h48m-48 7h30"/></g>
+      </defs>
+      <path stroke="#535350" d="M8 22h12m-6-6v12m386-6h12m-6-6v12M8 178h12m-6-6v12m386-6h12m-6-6v12"/>
+      <g transform="translate(54 27) skewY(-5)">
+        <use href="#sheet" stroke="#484846"/><use href="#sheet" x="34" y="4" stroke="#585856"/>
+        <use href="#sheet" x="68" y="8" stroke="#686866"/><use href="#sheet" x="102" y="12" stroke="#787876"/>
+        <use href="#sheet" x="136" y="16" stroke="#888886"/><use href="#sheet" x="170" y="20" stroke="#aaa9a5"/>
+        <use href="#sheet" x="204" y="24" stroke="#ff7043"/><circle cx="256" cy="87" r="26" fill="#ff7043"/>
+      </g>
+    </svg>
+    <h2>No trials yet</h2><p>To start, give an agent this command in the project folder.</p>
+    <code>run poster</code>
+  </div>
+</main>
+<dialog aria-label="Trial viewer"><div class="row"><span></span><div class="actions">
+  <button aria-label="Previous trial">&larr;</button><button aria-label="Next trial">&rarr;</button><button aria-label="Close">&times;</button>
+</div></div><div id="stage"></div></dialog>
+<script src="../results.js"></script>
+<script>
+const app = document.querySelector('main');
+const tabs = [...document.querySelectorAll('nav button')];
+const dialog = document.querySelector('dialog');
+const stage = document.querySelector('#stage');
+const [prev,next,closeButton] = dialog.querySelectorAll('button');
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+const unique = values => [...new Set(values)];
+const rows = [...(window.RESULTS || [])].sort((a,b) => (a.date || '').localeCompare(b.date || '') || a.trial-b.trial);
+const tasks = unique(rows.map(r => r.task));
+const models = unique(rows.map(r => r.model));
+// A task can have subdivisions: "poster/mta" is subdivision "mta" of task "poster".
+const group = t => String(t).split('/')[0];
+const sub = t => String(t).includes('/') ? String(t).slice(String(t).indexOf('/')+1) : '';
+const groups = unique(tasks.map(group));
+const subsOf = g => tasks.filter(t => group(t) === g);
+// File paths in results.js are relative to the repository root. This page is one folder down.
+const src = f => /^([a-z][a-z0-9+.-]*:|\/)/i.test(String(f).trim()) ? String(f) : '../' + f;
+let view = 'Evolution', task = tasks[0], model = models[0], trial = 1, visible = [], position = 0;
+
+function media(r, large = false) {
+  const lazy = large ? '' : 'loading="lazy"';
+  const file = esc(src(r.file));
+  if (/^data:image\/|\.(svg|png|jpeg|jpg|webp|avif|gif)$/i.test(r.file)) return `<img ${lazy} src="${file}" alt="Trial ${esc(r.trial)}">`;
+  if (/\.html?$/i.test(r.file) && !/^[a-z]+:/i.test(String(r.file).trim())) {
+    return `<iframe sandbox="allow-scripts" ${lazy} tabindex="${large ? 0 : -1}" title="Trial ${esc(r.trial)}" src="${file}"></iframe>`;
+  }
+  return 'No preview';
+}
+
+function figure(r, heading = '') {
+  const i = visible.push(r)-1;
+  return `<figure>${heading}<div class="shot">${media(r)}<button data-open="${i}" aria-label="Enlarge ${esc(r.model)}, trial ${esc(r.trial)}"></button></div>
+    <figcaption>Trial ${esc(r.trial)}</figcaption></figure>`;
+}
+
+function switcher(items, attr) {
+  return `<div class="switch ${attr === 'task' ? 'subs' : ''}">${items.map(([value,text,on]) =>
+    `<button data-${attr}="${esc(value)}" aria-pressed="${on}">${esc(text)}</button>`).join('')}</div>`;
+}
+
+function gallery() {
+  const byModel = view === 'Models', compare = view === 'Tasks';
+  const choices = byModel ? models : groups;
+  const selected = byModel ? model : group(task);
+  const subs = byModel ? [] : subsOf(group(task));
+  const filtered = rows.filter(r => byModel ? r.model === model : r.task === task);
+  const trials = unique(filtered.map(r => r.trial)).sort((a,b) => a-b);
+  if (!trials.includes(trial)) trial = trials[0];
+  // One run is all trials of one model on one prompt on one date. The rows are already in date order.
+  const runs = new Map();
+  for (const r of filtered) {
+    const key = JSON.stringify([r.date,r.task,r.model]);
+    runs.set(key,[...(runs.get(key) || []),r]);
+  }
+  const promptLink = t => `<a href="../tasks/${esc(String(t).split('/').map(encodeURIComponent).join('/'))}.md" target="_blank" rel="noopener">Prompt &#8599;</a>`;
+  let html = `<small>${byModel ? 'Model' : 'Task'} &nbsp; / &nbsp; ${choices.indexOf(selected)+1} of ${choices.length}</small>
+    <div class="row"><label class="picker"><span>${esc(selected)}</span><select aria-label="Choose ${byModel ? 'model' : 'task'}">
+      ${choices.map(v => `<option ${v === selected ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
+    <div class="actions">${byModel ? `${filtered.length} trials` : promptLink(task)}
+    ${compare ? switcher(trials.map(n => [n,`Trial ${n}`,n === trial]),'trial') : ''}</div></div>`;
+  if (subs.length > 1 || sub(task)) html += switcher(subs.map(t => [tasks.indexOf(t),sub(t) || t,t === task]),'task');
+  if (compare) {
+    return html + `<section class="grid compare">${[...runs.values()].map(run => {
+      const r = run.find(r => r.trial === trial);
+      const heading = `<h3>${esc(run[0].model)} <time>${esc(run[0].date)}</time></h3>`;
+      return r ? figure(r,heading) : `<figure>${heading}No trial</figure>`;
+    }).join('')}</section>`;
+  }
+  return html + [...runs.values()].map(run => {
+    const r = run[0];
+    return `<section><div class="row"><div><time>${esc(r.date || 'Undated')}</time><h3>${esc(byModel ? r.task : r.model)}</h3>
+      ${byModel ? promptLink(r.task) : ''}</div></div>
+      <div class="grid">${run.map(r => figure(r)).join('')}</div></section>`;
+  }).join('');
+}
+
+function render() {
+  visible = [];
+  for (const tab of tabs) {
+    tab.disabled = !rows.length;
+    tab.setAttribute('aria-current',tab.textContent === view);
+  }
+  if (rows.length) app.innerHTML = gallery();
+  window.scrollTo(0,0);
+}
+for (const tab of tabs) tab.onclick = () => { view = tab.textContent; render(); };
+app.onchange = e => {
+  if (view === 'Models') model = models[e.target.selectedIndex];
+  else task = subsOf(groups[e.target.selectedIndex])[0];
+  render();
+};
+app.onclick = e => {
+  const data = e.target.closest('button')?.dataset;
+  if (!data) return;
+  if ('open' in data) return show(+data.open);
+  if ('task' in data) task = tasks[data.task];
+  if ('trial' in data) trial = Number(data.trial);
+  render();
+};
+function show(i) {
+  if (!visible[i]) return;
+  position = i;
+  const r = visible[i];
+  dialog.querySelector('span').textContent = `${r.model} / ${r.task} / Trial ${r.trial}`;
+  stage.innerHTML = media(r,true);
+  prev.disabled = !i;
+  next.disabled = i === visible.length-1;
+  if (!dialog.open) dialog.showModal();
+}
+prev.onclick = () => show(position-1);
+next.onclick = () => show(position+1);
+closeButton.onclick = () => dialog.close();
+dialog.onclose = () => stage.replaceChildren();
+dialog.onkeydown = e => {
+  if (e.key === 'ArrowLeft') prev.click();
+  if (e.key === 'ArrowRight') next.click();
+};
+render();
+</script>
+</body>
+</html>
