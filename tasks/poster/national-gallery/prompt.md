@@ -1,7 +1,11 @@
-Try to make a poster like the ones in refs/ for the National Gallery of Art (use their logos etc).
+Try to make a poster like this for the National Gallery of Art (use their logos / etc)
 
-Take inspiration from the references. Do not just copy their style.
+Think about what makes it better
 
-SVG only. No image generation. Use the adobe-win skill for Illustrator and scripting. Use the proper fonts. Think hard about what makes a poster like this good.
+Also you cant use imagegen, svg only. Think Hard
 
-Save it as poster.svg.
+use $adobe for illustrator and scripting
+
+use the proper fonts
+
+also dont just copy the amex style!~

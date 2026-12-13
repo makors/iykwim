@@ -7,10 +7,13 @@ Each task has a folder: `tasks/poster/mta/` has `prompt.md` and `refs/`, and its
 When I say "run `poster/mta`" (or "run `poster`" for all its prompts): for each model below, start 3 subagents with `delegate_task`. Give each one only the prompt, word for word, its refs, and a new empty folder out of this repository. Do not help them and do not repair their output. Then copy each deliverable to `runs/poster/mta/<model>/<n>/` and add one line to `viewer/results.js`:
 
 ```js
-{ task: "poster/mta", model: "fable-5.2", date: "2026-12-13", trial: 1, file: "runs/poster/mta/fable-5.2/1/poster.svg" },
+{ task: "poster/mta", model: "fable-5.2", date: "2026-12-13", trial: 1, file: "runs/poster/mta/fable-5.2/1/poster.svg",
+  seconds: 612, tokens: 1840000, cost: 3.41 },
 ```
 
-Most tasks need no special software. If a prompt names a skill, run that task on a machine that has the skill, one trial at a time. The `adobe-win` skill (Illustrator) is on the `agency` machine.
+`seconds` is the run time of the subagent thread. `tokens` is all tokens (input, cache, and output) and `cost` is US dollars. Get them from the session log of the subagent (`~/.claude/projects/` or `~/.codex/sessions/`) and the prices in `~/.t3/userdata/usage-model-rates.json`. Leave out a field that you cannot get. Do not guess.
+
+Most tasks need no special software. Some prompts name a skill with `$`, for example `$adobe`. Those skills are in `skills/`. Such a task is opt-in: do not include it in "run `poster`" or "run all" unless I say "with skills" or name the task. Before you start, do the "Find" step of the skill on this machine. If it fails, skip the task and tell me. Give each subagent the skill folder with the prompt, and run one trial at a time.
 
 | model | provider | provider model |
 | --- | --- | --- |
