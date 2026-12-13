@@ -3,6 +3,9 @@
 *if you know what I mean*
 
 I am tired of the "slop" and design benchmarks. Who cares? So, I have made my own model benchmark. It's not really a benchmark, though, just a way for me to gague how good a model really is.
+
+You can see my runs on https://iykwim.makors.xyz. :)
+
 ### Getting Started
 
 Open this repo in [T3 Code](https://t3.codes) and tell an agent to run this benchmark. It *should* see the [AGENTS.md](AGENTS.md), and once your agent of choice is done, you can open [viewer/index.html](viewer/index.html) to look through the results. You don't even have to sell your data to Sam Altman, Dario Amodei, or Peter Thiel! Wow!
