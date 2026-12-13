@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="paper" x2=".5" y2="1"><stop stop-color="#303030"/><stop offset="1" stop-color="#101010"/></linearGradient>
+    <linearGradient id="disc" x2=".25" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#888"/></linearGradient>
+    <pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V5" stroke="#555"/></pattern>
+    <g id="sheet"><rect width="105" height="146" rx="4" fill="url(#paper)"/><rect x="9" y="9" width="87" height="108" fill="url(#lines)" stroke="none"/><path d="M9 128h48m-48 7h30"/></g>
+  </defs>
+  <path stroke="#555" d="M8 22h12m-6-6v12m386-6h12m-6-6v12M8 178h12m-6-6v12m386-6h12m-6-6v12"/>
+  <g transform="translate(54 27) skewY(-5)">
+    <use href="#sheet" stroke="#444"/><use href="#sheet" x="34" y="4" stroke="#555"/>
+    <use href="#sheet" x="68" y="8" stroke="#666"/><use href="#sheet" x="102" y="12" stroke="#777"/>
+    <use href="#sheet" x="136" y="16" stroke="#888"/><use href="#sheet" x="170" y="20" stroke="#aaa"/>
+    <use href="#sheet" x="204" y="24" stroke="url(#disc)"/><circle cx="256" cy="87" r="26" fill="url(#disc)"/>
+  </g>
+</svg>

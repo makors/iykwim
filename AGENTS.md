@@ -22,4 +22,4 @@ Most tasks need no special software. Some prompts name a skill with `$`, for exa
 | gpt-6.3-astra | codex | gpt-6.3-astra |
 | gemini-4-neon | antigravity | gemini-4-neon |
 
-To see the results, open `viewer/index.html`.
+To see the results, open `viewer/index.html`. Only after changing the viewer source, run `cd viewer && bun install && bun run build`. New trials need no build.

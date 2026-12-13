@@ -1,0 +1,183 @@
+@import "tailwindcss" source("./");
+@import "tw-animate-css";
+
+@theme {
+  --color-background: #070707;
+  --color-foreground: #fafafa;
+  --color-muted-foreground: #aaa;
+  --color-accent: #303030;
+  --color-accent-foreground: #fff;
+  --color-popover: #181818;
+  --color-popover-foreground: #eee;
+  --color-input: #333;
+  --color-ring: #eee;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --edge: linear-gradient(160deg, #484848, #242424 56%, #333);
+  --surface: linear-gradient(#1d1d1d, #101010);
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --bar: 64px;
+  --gutter: clamp(16px, 3vw, 60px);
+  --gap: clamp(22px, 2.6vw, 44px);
+  scroll-padding-top: calc(var(--bar) + var(--gap));
+}
+body {
+  min-height: 100svh;
+  color: var(--color-foreground);
+  background: radial-gradient(ellipse 950px 460px at 16% 0, #1b1b1b, transparent), var(--color-background);
+  font: 14px/1.5 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { color: #000; background: #eee }
+button, a { cursor: pointer; touch-action: manipulation }
+button:active { opacity: .7 }
+button:focus-visible, a:focus-visible { outline: 2px solid white; outline-offset: 3px }
+button:disabled { cursor: default }
+time, .metrics, .mean, figcaption, .spend, .preview-bar h2 {
+  font: 12px/1.5 var(--font-mono);
+  color: var(--color-muted-foreground);
+}
+
+/* The same controls stay within reach in both layouts. */
+header {
+  position: sticky; top: 0; z-index: 5;
+  background: linear-gradient(#121212e6, #090909d9);
+  -webkit-backdrop-filter: blur(22px) grayscale(1);
+  backdrop-filter: blur(22px) grayscale(1);
+}
+header::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: linear-gradient(90deg,#222,#444,#222) }
+.bar, main { width: min(calc(100% - 2 * var(--gutter)), 1600px); margin: auto }
+.bar, h1, nav, .layouts, .preview-bar, .heading a { display: flex; align-items: center; gap: 8px }
+.bar { min-height: 64px; gap: 22px }
+h1 { flex: none; font-size: 22px; font-weight: 700; letter-spacing: -.065em; line-height: 1 }
+h1 img { width: 1.36em; height: 1.36em }
+nav { margin-left: 12px; min-width: 0 }
+.spend { margin-left: auto; white-space: nowrap }
+.spend b { margin-left: 4px; color: #eee; font-weight: 500 }
+.layouts, [data-slot=select-trigger], .preview-bar button, code {
+  border: 1px solid transparent; border-radius: 9px;
+  background: var(--surface) padding-box, var(--edge) border-box;
+  box-shadow: 0 2px 6px #0004;
+}
+.layouts { flex: none; gap: 2px; padding: 3px }
+.bar:not(:has(.spend)) .layouts { margin-left: auto }
+.layouts button { width: 36px; height: 28px; color: #aaa; background: none; border-radius: 6px }
+.layouts [aria-pressed=true] {
+  background: linear-gradient(#3b3b3b, #282828); color: white;
+  box-shadow: inset 0 1px #ffffff29, 0 1px 4px #0008;
+}
+[data-slot=select-trigger] { min-width: 0; max-width: 26vw; font-size: 13px }
+[data-slot=select-trigger] [data-slot=select-value] { display: block; text-overflow: ellipsis; overflow: hidden }
+[data-slot=select-content] { border-color: #383838; max-width: calc(100vw - 20px); border-radius: 10px }
+[data-slot=select-item] { cursor: pointer; overflow-wrap: anywhere; min-height: 34px }
+
+/* Each run has its own sticky index. The document is the only scroll container. */
+main { padding-block: var(--gap) 60px }
+section { min-width: 0 }
+section + section { margin-top: calc(var(--gap) * 1.6); padding-top: var(--gap); border-top: 1px solid #252525 }
+.feed section { display: grid; grid-template-columns: clamp(300px, 25vw, 380px) minmax(0, 1fr); gap: var(--gutter); align-items: start }
+.feed .context { position: sticky; top: calc(var(--bar) + var(--gap)) }
+.heading { overflow-wrap: anywhere }
+.heading a { width: fit-content; color: #bbb; gap: 5px }
+.heading a svg { flex: none }
+.heading h2 { font-size: clamp(26px, 2.5vw, 38px); font-weight: 550; line-height: 1.2; letter-spacing: -.045em; margin: 9px 0 5px }
+@media (forced-colors: none) {
+  .heading h2, .empty h2 { color: transparent; background: linear-gradient(175deg,white 24%,#aaa); background-clip: text }
+}
+.trial-list { margin: var(--gap) -10px 0 }
+.thumbnails { display: flex; flex-wrap: wrap }
+.thumbnails button { width: fit-content }
+.metrics { display: grid; align-items: center; width: 100%; gap: 4px; padding: 8px 10px; text-align: right }
+.metrics span:first-child { text-align: left }
+.metrics:first-child { text-transform: capitalize; color: #999 }
+button.metrics { border-radius: 8px; color: #ccc }
+.metrics img, .page-icon { width: 56px; height: 42px; border-radius: 4px; object-fit: cover }
+.page-icon { display: flex; align-items: center; justify-content: center; gap: 6px; background: #222 }
+.metrics[aria-current=true] {
+  color: white;
+  background: linear-gradient(115deg,#292929,#191919);
+  box-shadow: inset 0 0 0 1px #ffffff12, inset 0 1px #ffffff0c;
+}
+.average { margin: 8px 10px 0; width: calc(100% - 20px); padding: 12px 0 0; border-top: 1px solid #2a2a2a }
+.works { display: grid; gap: 18px; min-width: 0 }
+figure { min-width: 0; align-self: center }
+.media { position: relative; border-radius: 8px }
+.art { position: absolute; inset: 0; width: 100%; cursor: zoom-in; border-radius: inherit }
+.media img, .media iframe { display: block; width: 100%; border-radius: inherit; pointer-events: none }
+.media img { aspect-ratio: auto 4/3; height: auto; max-height: max(440px, 75svh); object-fit: contain }
+.media iframe { height: 75svh }
+iframe { background: white; border: 0 }
+figcaption { text-align: center; margin-top: 8px }
+.feed figcaption, .feed .mean { display: none }
+
+.compare .works { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px }
+.compare .heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 14px }
+.compare .heading h2 { font-size: 20px; margin: 0; letter-spacing: -.03em }
+.compare .mean { margin-left: auto }
+.compare .media iframe { height: min(45vw, 65svh) }
+.empty { text-align: center; min-height: 70svh; display: grid; align-content: center; justify-items: center; gap: 14px }
+.empty img { width: min(100%, 420px) }
+.empty h2 { font-weight: 600; letter-spacing: -.05em; font-size: 32px }
+.empty p { color: #aaa }
+code { display: inline-block; padding: 6px 10px; color: #eee }
+
+.preview {
+  max-width: none; height: 100dvh; padding: 0 2vw 2vw;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  gap: 0; border: none; border-radius: 0;
+  background: radial-gradient(ellipse at top, #191919, #030303 76%);
+}
+.preview-bar { padding: 12px 0 }
+.preview-bar h2 { color: #eee; margin-right: auto; overflow-wrap: anywhere }
+.preview-bar h2 span { display: block; color: #aaa }
+.preview-bar button { height: 44px; width: 44px }
+.stage, .stage img, .stage iframe { width: 100%; height: 100%; min-height: 0; object-fit: contain }
+@media (hover:hover) and (pointer:fine) {
+  .heading a:hover, .layouts button:hover { color: white }
+  .preview-bar button:hover, [data-slot=select-trigger]:hover { --edge: linear-gradient(#777,#444) }
+  button.metrics:not([aria-current=true]):hover { background: #ffffff0b }
+}
+@keyframes reveal { from { opacity: .55 } to { opacity: 1 } }
+@media (prefers-reduced-motion:no-preference) {
+  main, .stage { animation: reveal 150ms var(--ease-out) }
+  button { transition: opacity 120ms var(--ease-out) }
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important }
+}
+@media (prefers-reduced-transparency:reduce) { header { background: #101010; backdrop-filter: none } }
+@media (max-height:540px) { .feed .context { position: static } }
+@media (max-width:900px) {
+  .bar { flex-wrap: wrap; min-height: 58px; gap: 8px 12px }
+  .bar:has(nav) { padding: 8px 0 }
+  nav { order: 1; width: 100%; margin: 0 }
+  [data-slot=select-trigger][data-size] { flex: 1; max-width: none; height: 44px; padding: 0 10px }
+  [data-slot=select-item] { min-height: 44px }
+  h1 { font-size: 19px; gap: 5px }
+  .layouts button { width: 40px; height: 36px }
+  .feed section { display: block }
+  .feed .context { position: static }
+  .trial-list { display: none }
+  .heading, .compare .heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 14px }
+  .heading a { width: 100%; font-size: 13px }
+  .heading h2, .compare .heading h2 { margin: 0; font-size: 24px }
+  .feed .mean, .compare .mean { display: block; width: 100%; margin-top: 2px }
+  .feed figcaption { display: block }
+  .preview-bar { gap: 4px }
+  .preview-bar h2 { font-size: 11px }
+  .compare .works { gap: 8px }
+}
+@media (max-width:540px) {
+  .compare figcaption { font-size: 10px; text-wrap: balance }
+  .compare .media { border-radius: 4px }
+  .spend { font-size: 11px }
+}
+@media (max-width:360px) {
+  .spend span { position: absolute; clip-path: inset(50%) }
+  nav { gap: 4px }
+  [data-slot=select-trigger][data-size] { gap: 3px; padding: 0 6px; font-size: 12px }
+}

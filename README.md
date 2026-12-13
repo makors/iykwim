@@ -8,7 +8,7 @@ You can see my runs on https://iykwim.idiot.systems. :)
 
 ### Getting Started
 
-Open this repo in [T3 Code](https://t3.codes) and tell an agent to run this benchmark. It *should* see the [AGENTS.md](AGENTS.md), and once your agent of choice is done, you can open [viewer/index.html](viewer/index.html) to look through the results. You don't even have to sell your data to Sam Altman, Dario Amodei, or Peter Thiel! Wow!
+Open this repo in [T3 Code](https://t3.codes) and tell an agent to run this benchmark. It *should* see the [AGENTS.md](AGENTS.md), and once your agent of choice is done, you can open [viewer/index.html](viewer/index.html) to look through the results. You only need `cd viewer && bun install && bun run build` if you change the viewer source. You don't even have to sell your data to Sam Altman, Dario Amodei, or Peter Thiel! Wow!
 
 ### Example Task
 

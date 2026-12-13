@@ -1,0 +1,3 @@
+# Review src/ rather than the minified browser bundles.
+/app.js -diff linguist-generated=true
+/app.css -diff linguist-generated=true
