@@ -36,64 +36,48 @@ header {
   -webkit-backdrop-filter:blur(22px) grayscale(1); backdrop-filter:blur(22px) grayscale(1);
 }
 header::after { content:''; position:absolute; inset:auto 0 0; height:1px; background:linear-gradient(90deg,#222,#444,#222) }
-.bar,main { width:min(92%,1520px); margin:auto }
-.bar { display:grid; grid-template-columns:1fr auto 1fr; align-items:center }
-nav,.row,.actions,.switch { display:flex; align-items:center; gap:16px }
-nav { gap:30px }
-nav button,.actions { font-size:14px; color:var(--dim) }
-nav button { height:64px; position:relative; font-weight:500 }
-nav [aria-current=true] { color:var(--ink) }
-nav [aria-current=true]::after { content:''; position:absolute; bottom:0; z-index:1; height:2px; inset-inline:0; background:linear-gradient(90deg,#999,white,#999); box-shadow:0 -3px 18px #fff5 }
-main { padding:44px 0 90px }
-.row { justify-content:space-between; flex-wrap:wrap }
-small,figcaption,.count { font:var(--mono); color:var(--dim) }
-small { display:block; text-transform:uppercase; letter-spacing:.09em; margin-bottom:6px }
-h2,.picker { font-size:clamp(32px,4vw,52px); letter-spacing:-.055em; font-weight:600; line-height:1.18 }
-@media (forced-colors:none) {
-  h2,.picker span { background:linear-gradient(175deg,white 24%,#aaa); background-clip:text; color:transparent }
-}
-.picker { position:relative; display:flex; align-items:center; max-width:100%; gap:20px }
-.picker span, h3 { overflow-wrap:anywhere }
-.picker::after { content:''; width:.26em; height:.26em; border:solid var(--dim); border-width:0 2px 2px 0; transform:translateY(-20%) rotate(45deg); flex:none; margin-right:6px }
-.picker select { position:absolute; inset:0; width:100%; height:100%; opacity:0; font-size:16px }
-.picker:focus-within { outline:1px solid white; outline-offset:5px }
-.actions { flex-wrap:wrap; gap:12px }
-.switch,code,dialog button {
+.bar,main { width:min(94%,1800px); margin:auto }
+.bar,.row,.actions,#filters,.subject { display:flex; align-items:center; gap:12px }
+.bar,.row,#filters { justify-content:space-between }
+.bar { min-height:64px }
+h1 { flex:none }
+#filters { flex:1; min-width:0; margin-left:20px }
+.subject { min-width:0; gap:4px }
+.subject a { display:grid; place-items:center; width:36px; height:44px; font-size:17px; color:var(--dim); flex:none }
+.pick { position:relative; display:flex; align-items:center; min-width:0; gap:12px; font-weight:500 }
+.pick span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.pick:focus-within { outline:2px solid white; outline-offset:3px }
+.pick:has(select)::after { content:''; width:6px; height:6px; border:solid var(--dim); border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg); flex:none }
+select { position:absolute; inset:0; width:100%; height:100%; opacity:0; font-size:16px }
+.actions { min-width:0; gap:8px; color:var(--dim); font-size:13px }
+.pick:has(select),code,dialog button {
   border:1px solid transparent; border-radius:9px;
   background:var(--surface) padding-box,var(--edge) border-box;
   box-shadow:0 2px 6px #0004;
 }
-.switch { gap:2px; color:var(--dim); padding:3px; font-size:13px; flex-wrap:wrap }
-.switch button { padding:0 14px; min-height:32px; border-radius:6px; overflow-wrap:anywhere; min-width:0 }
-.subs { width:fit-content; margin-top:20px }
-.switch [aria-pressed=true] { background:linear-gradient(#3b3b3b,#282828); color:white; box-shadow:inset 0 1px #ffffff29,0 1px 4px #0008 }
-section { margin-top:32px; background:linear-gradient(90deg,#383838,#1a1a1a) top/100% 1px no-repeat; padding-top:22px }
-h3 { font-size:19px; font-weight:500; letter-spacing:-.025em }
-section .row { margin-bottom:16px; gap:6px 18px }
-section .row>div { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap }
-time { font:var(--mono); color:var(--dim) }
-time::before { content:''; display:inline-block; width:6px; height:6px; background:linear-gradient(white,#aaa); border-radius:50%; margin:0 10px 1px 3px; box-shadow:0 0 0 3px #ffffff12,0 0 12px #fff3 }
-.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px 16px }
-.compare { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.pick:has(select) { padding:0 14px; height:36px; color:var(--ink) }
+main { padding:32px 0 60px }
+main:has(section:only-child) { display:grid; align-content:center; min-height:calc(100svh - 64px) }
+section + section { margin-top:40px }
+section h2 { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; font-size:16px; font-weight:500; margin-bottom:12px; overflow-wrap:anywhere }
+time,figcaption,.usage { font:var(--mono); color:var(--dim) }
+.usage { margin-left:auto }
 figure { margin:0; min-width:0 }
-figure h3 { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-bottom:12px }
-.shot {
-  position:relative; height:min(41vw,65svh); padding:6px; overflow:hidden;
-  border:1px solid transparent; border-radius:10px;
-  background:linear-gradient(145deg,#1e1e1e,#0d0d0d) padding-box,var(--edge) border-box;
-}
-.compare .shot { height:min(54vw,72svh) }
-.shot button { position:absolute; inset:0; width:100%; cursor:zoom-in; border-radius:9px }
-.shot button:focus-visible { outline-offset:-3px }
+figcaption { margin-top:8px; text-align:center }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; align-items:center }
+.shot { position:relative; min-width:0; scroll-margin-top:90px }
+.shot button { position:absolute; inset:0; width:100%; cursor:zoom-in; border-radius:6px }
+.shot button:focus-visible { outline-offset:3px }
+.shot img { height:auto; aspect-ratio:auto 4/3; max-height:78svh }
+.shot iframe { height:min(45vw,70svh) }
+.shot :is(img,iframe) { border-radius:6px; pointer-events:none }
 img,iframe { display:block; width:100%; height:100%; object-fit:contain; border:0 }
 iframe { background:white }
-.shot :is(img,iframe) { pointer-events:none }
-figcaption { display:flex; gap:12px; padding-top:12px; align-items:baseline; flex-wrap:wrap }
 body:has(dialog[open]) { overflow:hidden }
 dialog { width:100%; height:100dvh; max-width:none; max-height:none; margin:0; border:0; background:radial-gradient(ellipse at top,#191919,#030303 76%); color:var(--ink); padding:0 2vw 2vw }
-dialog[open] { display:grid; grid-template-rows:auto minmax(0,1fr) }
+dialog[open] { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) }
 dialog .row { padding:12px 0; font:var(--mono); overflow-wrap:anywhere; flex-wrap:nowrap; color:#ccc }
-dialog .actions { flex-wrap:nowrap; gap:6px }
+dialog .actions { flex:none; gap:6px }
 dialog button { font-size:20px; min-width:44px; color:#eee }
 dialog button:disabled { opacity:.35 }
 #stage { min-height:0; min-width:0 }
@@ -115,39 +99,53 @@ code { display:inline-block; padding:12px 18px; font:var(--mono); font-size:14px
 code::before { content:'>'; color:#aaa; margin-right:12px; user-select:none }
 @media (prefers-reduced-transparency:reduce) { header { background:#101010; backdrop-filter:none } }
 @media (hover:hover) and (pointer:fine) {
-  button:not(:disabled):hover,a:hover { color:white }
-  .shot button:hover { box-shadow:inset 0 0 0 2px #ffffff80 }
+  button:not(:disabled):hover,.subject a:hover { color:white }
+  .pick:has(select):hover { --edge:linear-gradient(#777,#444) }
+  .shot button:hover { box-shadow:inset 0 0 0 1px #ffffff80 }
+}
+@media (prefers-reduced-motion:no-preference) {
+  :root { --ease-out:cubic-bezier(.23,1,.32,1) }
+  button { transition:opacity 120ms var(--ease-out) }
+  dialog { transition:opacity 150ms var(--ease-out),display 150ms allow-discrete,overlay 150ms allow-discrete }
+  dialog:not([open]) { opacity:0 }
+  dialog[open] { transition-duration:200ms }
+  #stage { transition:transform 200ms var(--ease-out) }
+  @starting-style {
+    dialog[open] { opacity:0 }
+    dialog[open] #stage { transform:scale(.97) }
+  }
 }
 @media (max-width:760px) {
-  .bar { grid-template-columns:1fr auto }
+  .bar { min-height:58px; gap:6px }
   h1 { font-size:19px }
-  nav { gap:clamp(12px,4vw,24px) }
-  nav button { height:58px; font-size:13px }
-  main { padding:26px 0 60px }
-  section { margin-top:24px; padding-top:16px }
-  .grid { grid-template-columns:1fr }
-  .shot,.compare .shot { height:min(122vw,72svh) }
-  .switch button { min-height:44px; padding:0 10px }
-  .subs { width:100% }
-  .subs button { flex:1 0 auto; max-width:100% }
+  #filters { margin:0; flex-wrap:wrap; justify-content:flex-end; gap:4px 12px }
+  .bar:has(select) { padding:7px 0; flex-wrap:wrap }
+  .bar:has(select) #filters { display:contents }
+  .bar:has(select) .subject { max-width:calc(100% - 104px) }
+  .bar:has(select) .actions { margin-left:auto; max-width:100% }
+  .bar .actions:has(.pick + .pick) { width:100% }
+  .bar .actions:has(.pick + .pick) .pick { flex:1; justify-content:space-between }
+  .pick:has(select) { height:44px; padding:0 10px }
+  .subject a { width:28px }
+  .actions,.pick { font-size:13px }
+  main { padding:16px 0 32px }
+  main:has(section:only-child) { min-height:0 }
+  section + section { margin-top:24px }
+  .grid { grid-template-columns:1fr; gap:12px }
+  .usage { width:100% }
+  figcaption { margin:6px 0 8px }
+  .shot { scroll-margin-top:124px }
+  .shot iframe { height:70svh }
   dialog .row { gap:8px; font-size:11px }
   dialog .actions { gap:3px }
-  figcaption { padding-top:8px }
   .empty h2 { font-size:30px }
-}
-@media (max-width:500px) {
-  .subs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
-  .subs button:last-child:nth-child(odd) { grid-column:1/-1 }
-  .actions:has(.switch) { width:100%; justify-content:space-between }
 }
 </style>
 </head>
 <body>
 <header><div class="bar">
   <h1><img src="logo.svg" alt="">iykwim</h1>
-  <nav aria-label="Browse results">
-    <button>Evolution</button><button>Tasks</button><button>Models</button>
-  </nav>
+  <nav id="filters" aria-label="Browse results"></nav>
 </div></header>
 <main>
   <div class="empty">
@@ -176,7 +174,7 @@ code::before { content:'>'; color:#aaa; margin-right:12px; user-select:none }
 <script src="results.js"></script>
 <script>
 const app = document.querySelector('main');
-const tabs = [...document.querySelectorAll('nav button')];
+const filters = document.querySelector('#filters');
 const dialog = document.querySelector('dialog');
 const stage = document.querySelector('#stage');
 const [prev,next,closeButton] = dialog.querySelectorAll('button');
@@ -184,18 +182,12 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;',
 const unique = values => [...new Set(values)];
 const rows = [...(window.RESULTS || [])].sort((a,b) => (a.date || '').localeCompare(b.date || '') || a.trial-b.trial);
 const tasks = unique(rows.map(r => r.task));
-const models = unique(rows.map(r => r.model));
-// A task can have subdivisions: "poster/mta" is subdivision "mta" of task "poster".
-const group = t => String(t).split('/')[0];
-const sub = t => String(t).includes('/') ? String(t).slice(String(t).indexOf('/')+1) : '';
-const groups = unique(tasks.map(group));
-const subsOf = g => tasks.filter(t => group(t) === g);
 // File paths in results.js are relative to the repository root. This page is one folder down.
 const src = f => /^([a-z][a-z0-9+.-]*:|\/)/i.test(String(f).trim()) ? String(f) : '../' + f;
-let view = 'Evolution', task = tasks[0], model = models[0], trial = 1, visible = [], position = 0;
+let task = tasks[0], model = null, date = null, visible = [], position = 0;
 
-function media(r, large = false) {
-  const lazy = large ? '' : 'loading="lazy"';
+function media(r, large = false, lazyLoad = false) {
+  const lazy = lazyLoad ? 'loading="lazy"' : '';
   const file = esc(src(r.file));
   if (/^data:image\/|\.(svg|png|jpeg|jpg|webp|avif|gif)$/i.test(r.file)) return `<img ${lazy} src="${file}" alt="Trial ${esc(r.trial)}">`;
   if (/\.html?$/i.test(r.file) && !/^[a-z]+:/i.test(String(r.file).trim())) {
@@ -204,75 +196,97 @@ function media(r, large = false) {
   return 'No preview';
 }
 
-function figure(r, heading = '') {
-  const i = visible.push(r)-1;
-  return `<figure>${heading}<div class="shot">${media(r)}<button data-open="${i}" aria-label="Enlarge ${esc(r.model)}, trial ${esc(r.trial)}"></button></div>
-    <figcaption>Trial ${esc(r.trial)}</figcaption></figure>`;
+// A single value is context, not a control. A null selection means all values.
+function picker(name, values, selected, all) {
+  const text = value => name === 'task' ? value.split('/').join(' / ') : value;
+  const options = [null,...values].map(v =>
+    `<option value="${esc(v)}" ${v === selected ? 'selected' : ''}>${esc(v === null ? all : text(v))}</option>`);
+  return `<label class="pick"><span>${esc(selected == null ? all : text(selected))}</span>
+    ${values.length > 1 ? `<select aria-label="${esc(name)}" name="${name}">${options.join('')}</select>` : ''}</label>`;
 }
 
-function switcher(items, attr) {
-  return `<div class="switch ${attr === 'task' ? 'subs' : ''}">${items.map(([value,text,on]) =>
-    `<button data-${attr}="${esc(value)}" aria-pressed="${on}">${esc(text)}</button>`).join('')}</div>`;
+function reveal(element) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  element.getAnimations().forEach(animation => animation.cancel());
+  element.animate([{opacity:.45},{opacity:1}],{duration:150,easing:'cubic-bezier(.23,1,.32,1)'});
 }
 
-function gallery() {
-  const byModel = view === 'Models', compare = view === 'Tasks';
-  const choices = byModel ? models : groups;
-  const selected = byModel ? model : group(task);
-  const subs = byModel ? [] : subsOf(group(task));
-  const filtered = rows.filter(r => byModel ? r.model === model : r.task === task);
-  const trials = unique(filtered.map(r => r.trial)).sort((a,b) => a-b);
-  if (!trials.includes(trial)) trial = trials[0];
-  // One run is all trials of one model on one prompt on one date. The rows are already in date order.
+function usage({seconds,tokens,cost}) {
+  const parts = [];
+  if (Number.isFinite(seconds)) parts.push(`${Math.round(seconds)}s`);
+  if (Number.isFinite(tokens)) parts.push(`${Math.round(tokens).toLocaleString('en-US')} tokens`);
+  if (Number.isFinite(cost)) parts.push(`$${cost.toFixed(2)}`);
+  return parts.join(' &middot; ');
+}
+
+function meanUsage(run) {
+  const means = {};
+  for (const field of ['seconds','tokens','cost']) {
+    const values = run.map(r => r[field]).filter(Number.isFinite);
+    if (values.length) means[field] = values.reduce((sum,n) => sum+n,0) / values.length;
+  }
+  return usage(means);
+}
+
+function render(focus) {
+  if (!rows.length) return;
+  const matching = rows.filter(r => !task || r.task === task);
+  const available = unique(matching.map(r => r.model));
+  if (!available.includes(model)) model = null;
+  const filtered = matching.filter(r => !model || r.model === model);
+  const days = unique(filtered.map(r => r.date));
+  if (!days.includes(date)) date = null;
+  const prompt = task && task.split('/').map(encodeURIComponent).join('/');
+  filters.innerHTML = `<div class="subject">${picker('task',tasks,task,'All tasks')}
+    ${prompt ? `<a href="../tasks/${esc(prompt)}/prompt.md" target="_blank" rel="noopener" aria-label="Open prompt" title="Open prompt">&#8599;</a>` : ''}</div>
+    <div class="actions">${picker('model',available,available.length === 1 ? available[0] : model,'All models')}
+    ${days.length > 1 ? picker('date',days,date,'All dates') : ''}</div>`;
   const runs = new Map();
   for (const r of filtered) {
+    if (date && date !== r.date) continue;
     const key = JSON.stringify([r.date,r.task,r.model]);
-    runs.set(key,[...(runs.get(key) || []),r]);
+    if (!runs.has(key)) runs.set(key,[]);
+    runs.get(key).push(r);
   }
-  const promptLink = t => `<a href="../tasks/${esc(String(t).split('/').map(encodeURIComponent).join('/'))}/prompt.md" target="_blank" rel="noopener">Prompt &#8599;</a>`;
-  let html = `<small>${byModel ? 'Model' : 'Task'} &nbsp; / &nbsp; ${choices.indexOf(selected)+1} of ${choices.length}</small>
-    <div class="row"><label class="picker"><span>${esc(selected)}</span><select aria-label="Choose ${byModel ? 'model' : 'task'}">
-      ${choices.map(v => `<option ${v === selected ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
-    <div class="actions">${byModel ? `${filtered.length} trials` : promptLink(task)}
-    ${compare ? switcher(trials.map(n => [n,`Trial ${n}`,n === trial]),'trial') : ''}</div></div>`;
-  if (subs.length > 1 || sub(task)) html += switcher(subs.map(t => [tasks.indexOf(t),sub(t) || t,t === task]),'task');
-  if (compare) {
-    return html + `<section class="grid compare">${[...runs.values()].map(run => {
-      const r = run.find(r => r.trial === trial);
-      const heading = `<h3>${esc(run[0].model)} <time>${esc(run[0].date)}</time></h3>`;
-      return r ? figure(r,heading) : `<figure>${heading}No trial</figure>`;
-    }).join('')}</section>`;
-  }
-  return html + [...runs.values()].map(run => {
-    const r = run[0];
-    return `<section><div class="row"><div><time>${esc(r.date || 'Undated')}</time><h3>${esc(byModel ? r.task : r.model)}</h3>
-      ${byModel ? promptLink(r.task) : ''}</div></div>
-      <div class="grid">${run.map(r => figure(r)).join('')}</div></section>`;
-  }).join('');
-}
-
-function render() {
   visible = [];
-  for (const tab of tabs) {
-    tab.disabled = !rows.length;
-    tab.setAttribute('aria-current',tab.textContent === view);
+  app.innerHTML = [...runs.values()].map(run => {
+    const first = run[0];
+    const labels = [!task && esc(first.task),!model && available.length > 1 && esc(first.model),
+      !date && days.length > 1 && `<time>${esc(first.date)}</time>`].filter(Boolean);
+    const mean = run.length > 1 && meanUsage(run);
+    if (mean) labels.push(`<span class="usage" title="Mean of recorded values per trial">Avg. ${mean}</span>`);
+    const shots = run.map(r => {
+      const i = visible.push(r)-1;
+      const stats = usage(r);
+      return `<figure><div class="shot">${media(r,false,i >= 3)}<button data-open="${i}" aria-label="Enlarge ${esc(r.model)}, ${esc(r.task)}, trial ${esc(r.trial)}"></button></div>
+        ${stats ? `<figcaption>${stats}</figcaption>` : ''}</figure>`;
+    });
+    return `<section>${labels.length ? `<h2>${labels.join(' ')}</h2>` : ''}<div class="grid">${shots.join('')}</div></section>`;
+  }).join('');
+  if (focus) {
+    filters.querySelector(`[name="${focus}"]`)?.focus({preventScroll:true});
+    window.scrollTo(0,0);
+    reveal(app);
   }
-  if (rows.length) app.innerHTML = gallery();
-  window.scrollTo(0,0);
 }
-for (const tab of tabs) tab.onclick = () => { view = tab.textContent; render(); };
-app.onchange = e => {
-  if (view === 'Models') model = models[e.target.selectedIndex];
-  else task = subsOf(groups[e.target.selectedIndex])[0];
-  render();
+filters.onchange = e => {
+  const {name,value} = e.target;
+  if (name === 'task') task = value || null;
+  if (name === 'model') model = value || null;
+  if (name === 'date') date = value || null;
+  render(name);
 };
 app.onclick = e => {
-  const data = e.target.closest('button')?.dataset;
-  if (!data) return;
-  if ('open' in data) return show(+data.open);
-  if ('task' in data) task = tasks[data.task];
-  if ('trial' in data) trial = Number(data.trial);
-  render();
+  const button = e.target.closest('[data-open]');
+  if (button) show(Number(button.dataset.open));
+};
+app.onkeydown = e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const step = matchMedia('(max-width:760px)').matches ? 1 : 3;
+  const delta = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-step, ArrowDown:step}[e.key];
+  if (!delta) return;
+  const target = app.querySelector(`[data-open="${Number(e.target.dataset.open)+delta}"]`);
+  if (target) { e.preventDefault(); target.focus(); }
 };
 function show(i) {
   if (!visible[i]) return;
@@ -283,14 +297,20 @@ function show(i) {
   prev.disabled = !i;
   next.disabled = i === visible.length-1;
   if (!dialog.open) dialog.showModal();
+  else reveal(stage.firstElementChild || stage);
 }
 prev.onclick = () => show(position-1);
 next.onclick = () => show(position+1);
 closeButton.onclick = () => dialog.close();
-dialog.onclose = () => stage.replaceChildren();
+dialog.onclose = async () => {
+  if (dialog.open) return;
+  app.querySelector(`[data-open="${position}"]`)?.focus();
+  await Promise.allSettled(dialog.getAnimations().map(animation => animation.finished));
+  if (!dialog.open) stage.replaceChildren();
+};
 dialog.onkeydown = e => {
-  if (e.key === 'ArrowLeft') prev.click();
-  if (e.key === 'ArrowRight') next.click();
+  if (e.key === 'ArrowLeft') show(position-1);
+  if (e.key === 'ArrowRight') show(position+1);
 };
 render();
 </script>
