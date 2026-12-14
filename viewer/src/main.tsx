@@ -1,4 +1,4 @@
-import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { createRoot } from "react-dom/client"
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, ImageOff, X, ZoomIn, ZoomOut } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -8,114 +8,49 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import {
-  buildSheets, categoryName, day, effortOf, groupRuns, mediaType, modelIcon, modelName, promptLink, promptText,
+  buildSheets, categoryName, effortOf, mediaType, modelIcon, modelName, promptLink, promptText,
   source, stats, taskParts, type Pivot, type Run, type Sheet, type Trial, type Usage,
 } from "./results"
 
-const rows = window.RESULTS ?? []
-const book = buildSheets(groupRuns(rows))
+const book = buildSheets(window.RESULTS ?? [])
 
 // One picture: a trial, or a reference image that came with a prompt.
 type Item = { file: string; name: string; trial?: Trial }
 // The pictures of one run, or the reference images of one task. The enlarged viewer steps through groups.
-type Group = { key: string; run?: Run; items: Item[] }
-type Place = { sheet: number; group: number; item: number }
-type Go = (pivot: Pivot, name: string, part?: string) => void
+type Group = { task: string; index: number; items: Item[]; run?: Run }
+type RunGroup = Group & { run: Run }
+type Place = { group: number; item: number }
+type Open = (place: Place) => void
+type Go = (pivot: Pivot, name: string, focus?: string) => void
 
 const describe = (trial: Trial) => `${modelName(trial.model)}, ${trial.task}, trial ${trial.trial}`
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches
 const glide = (): ScrollBehavior => calm() ? "instant" : "smooth"
-const frameElement = ({ sheet, group, item }: Place) => document.getElementById(`frame-${sheet}-${group}-${item}`)
+const frameElement = ({ group, item }: Place) => document.getElementById(`frame-${group}-${item}`)
 
-const groupCache = new WeakMap<Sheet, Group[]>()
-function groupsOf(sheet: Sheet) {
-  let groups = groupCache.get(sheet)
-  if (!groups) {
-    groups = sheet.runs.map(run => ({
-      key: run.id, run, items: run.trials.map(trial => ({ file: trial.file, name: describe(trial), trial })),
-    }))
-    if (sheet.refs.length) {
-      groups.unshift({ key: "refs", items: sheet.refs.map(file => ({ file, name: file.split("/").pop() ?? file })) })
+// The page and the enlarged viewer share one picture order. References
+// appear once, before the first run of each task.
+function pictures(sheet: Sheet) {
+  const groups: Group[] = []
+  const sections: { task: string; refs?: Group; runs: RunGroup[] }[] = []
+  for (const run of sheet.runs) {
+    const { task } = run
+    let section = sections.at(-1)
+    if (!section || section.task !== task) {
+      section = { task, runs: [] }
+      sections.push(section)
+      const items = window.TASKS?.[task]?.refs?.map(name => ({ name, file: `tasks/${task}/refs/${name}` }))
+      if (items?.length) {
+        section.refs = { task, items, index: groups.length }
+        groups.push(section.refs)
+      }
     }
-    groupCache.set(sheet, groups)
+    const items = run.trials.map(trial => ({ file: trial.file, name: describe(trial), trial }))
+    const group = { task, run, items, index: groups.length }
+    section.runs.push(group)
+    groups.push(group)
   }
-  return groups
-}
-
-// The header index has two levels. Task view: categories, then tasks. Model view: models, then categories.
-// A stop is one place that the second level can go to.
-type Stop = { id: string; top: number; name: string }
-const nav: Record<Pivot, { tops: string[]; stops: Stop[] }> = {
-  task: {
-    tops: book.chapters.map(chapter => chapter.name),
-    stops: book.chapters.flatMap((chapter, top) =>
-      book.task.slice(chapter.first, chapter.first + chapter.count).map((sheet, i) => ({
-        id: i ? `sheet-${chapter.first + i}` : `chapter-${top}`, top, name: sheet.name,
-      }))),
-  },
-  model: {
-    tops: book.model.map(sheet => sheet.name),
-    stops: book.model.flatMap((sheet, top) =>
-      sheet.chapters.map((chapter, i) => ({ id: i ? `chapter-${top}-${i}` : `sheet-${top}`, top, name: chapter.name }))),
-  },
-}
-
-function stopOf(pivot: Pivot, name: string) {
-  const { tops, stops } = nav[pivot]
-  return stops.findIndex(stop => (pivot === "task" ? stop.name : tops[stop.top]) === name)
-}
-
-// A picture above a place can load after the page went there, and it changes the height of the page.
-// The page keeps its place for some seconds, or until you scroll, touch or press a key.
-let release = () => {}
-function hold(place: (behavior: ScrollBehavior) => void, smooth: boolean) {
-  release()
-  const main = document.querySelector("main")
-  if (!main) return
-  // A smooth scroll must come to its end before the page corrects its place.
-  let ready = !smooth
-  const settle = () => {
-    ready = true
-    place("instant")
-  }
-  const size = new ResizeObserver(() => { if (ready) place("instant") })
-  const inputs = ["wheel", "touchstart", "pointerdown", "keydown"]
-  const stop = () => {
-    size.disconnect()
-    clearTimeout(limit)
-    clearTimeout(end)
-    removeEventListener("scrollend", settle)
-    inputs.forEach(name => removeEventListener(name, stop, true))
-  }
-  const limit = setTimeout(stop, 5000)
-  const end = smooth ? setTimeout(settle, 1500) : undefined
-  if (smooth) addEventListener("scrollend", settle, { once: true })
-  inputs.forEach(name => addEventListener(name, stop, { capture: true, passive: true }))
-  size.observe(main)
-  release = stop
-}
-
-// In the model view, `part` is a task: the page goes to the runs of that task.
-function jump(pivot: Pivot, index: number, part: string, behavior: ScrollBehavior) {
-  const stop = nav[pivot].stops[index]
-  const parts = pivot === "model" && part ? book.model[stop.top].parts : []
-  const at = parts.findIndex(item => item.name === part)
-  function target() {
-    const element = document.getElementById(at < 0 ? stop.id : `part-${stop.top}-${at}`)
-    if (!element) return scrollY
-    if (index === 0 && at < 0) return 0
-    const bar = document.querySelector<HTMLElement>(".top")?.offsetHeight ?? 0
-    // A part has a name that stays below the header. Other stops keep some air above them.
-    return Math.round(element.getBoundingClientRect().top + scrollY - bar - (at < 0 ? 28 : 0))
-  }
-  const place = (how: ScrollBehavior) => {
-    const top = target()
-    if (Math.abs(top - scrollY) >= 1) window.scrollTo({ top, behavior: how })
-  }
-  // A place that is far away comes at once. A smooth scroll to it would load all the pictures on the way.
-  const smooth = behavior === "smooth" && Math.abs(target() - scrollY) <= 2.5 * innerHeight
-  place(smooth ? "smooth" : "instant")
-  hold(place, smooth)
+  return { groups, sections }
 }
 
 // The address keeps the place: #task/creative/poster/mta or #model/opus-5.5.
@@ -123,11 +58,7 @@ function readAddress() {
   let hash = location.hash
   try { hash = decodeURIComponent(hash) } catch { /* Keep the raw text. */ }
   const [, pivot, name] = hash.match(/^#(task|model)\/(.+)$/) ?? []
-  return { pivot: (pivot ?? "task") as Pivot, name: name ?? "" }
-}
-
-function writeAddress(pivot: Pivot, name: string) {
-  try { history.replaceState(null, "", `#${pivot}/${name}`) } catch { /* Not allowed here. */ }
+  return { pivot: (pivot ?? "model") as Pivot, name: name ?? "" }
 }
 
 function ModelName({ id }: { id: string }) {
@@ -140,10 +71,11 @@ function ModelName({ id }: { id: string }) {
   )
 }
 
-function TaskName({ task, full = false }: { task: string; full?: boolean }) {
-  const { category, kind, name } = taskParts(task)
-  const lead = [full && category, kind].filter(Boolean).join(" / ")
-  return lead ? <><span className="lead">{lead} / </span>{name}</> : <>{name}</>
+function taskName(task: string) {
+  const name = taskParts(task).name.replace(/[-_]/g, " ")
+  // Preserve acronyms written in the prompt without a list of special cases.
+  if (promptText(task).match(/\b[A-Z][A-Z0-9]+\b/g)?.includes(name.toUpperCase())) return name.toUpperCase()
+  return name.charAt(0).toUpperCase() + name.slice(1)
 }
 
 function Stats({ usage }: { usage: Usage }) {
@@ -218,15 +150,14 @@ function Thumb({ trial }: { trial: Trial }) {
 }
 
 // One run: its trials side by side, each with its own time, tokens and cost.
-const Strip = memo(function Strip({ run, at, group, pivot, columns, eager, open, go }: {
-  run: Run; at: number; group: number; pivot: Pivot; columns: number; eager: boolean
-  open: (place: Place) => void; go: Go
+function Strip({ group, pivot, open, go }: {
+  group: RunGroup; pivot: Pivot; open: Open; go: Go
 }) {
+  const { run, items, index } = group
   const scroller = useRef<HTMLDivElement>(null)
   // The trials in view. A narrow screen shows one or two, and the strip scrolls sideways.
   const [view, setView] = useState({ first: 0, count: run.trials.length })
-  const items = groupsOf(book[pivot][at])[group].items
-  const effort = effortOf(run.trials)
+  const effort = pivot === "task" && effortOf(run.trials)
 
   useEffect(() => {
     const element = scroller.current!
@@ -258,17 +189,17 @@ const Strip = memo(function Strip({ run, at, group, pivot, columns, eager, open,
   }
 
   return (
-    <article className="strip">
+    <article className="strip" data-model={run.model}>
       <header>
-        <p className="who">
-          {pivot === "task" ? (
+        {pivot === "task" && (
+          <h3 className="who">
             <button className="name" title={`Show all runs of ${modelName(run.model)}`}
               onClick={() => go("model", run.model, run.task)}>
               <ModelName id={run.model} />
             </button>
-          ) : <time dateTime={run.date}>{day(run.date)}</time>}
-          {effort && <span className="effort" title="Reasoning effort">{effort}</span>}
-        </p>
+            {effort && <span className="effort" title="Reasoning effort">{effort}</span>}
+          </h3>
+        )}
         {view.count < run.trials.length && (
           <div className="thumbs" role="group" aria-label="Trials">
             {run.trials.map((trial, t) => (
@@ -280,13 +211,13 @@ const Strip = memo(function Strip({ run, at, group, pivot, columns, eager, open,
           </div>
         )}
       </header>
-      <div className="frames" ref={scroller} data-tiles style={{ "--n": columns } as React.CSSProperties}>
+      <div className="frames" ref={scroller} data-tiles style={{ "--n": Math.max(3, items.length) } as React.CSSProperties}>
         {items.map((item, t) => (
           <figure className="frame" key={t}>
             <div className="shot">
-              <Media item={item} eager={eager} />
-              <button className="hit" id={`frame-${at}-${group}-${t}`} aria-label={`Enlarge ${item.name}`}
-                onClick={() => open({ sheet: at, group, item: t })} />
+              <Media item={item} eager={index < 2} />
+              <button className="hit" id={`frame-${index}-${t}`} aria-label={`Enlarge ${item.name}`}
+                onClick={() => open({ group: index, item: t })} />
             </div>
             <figcaption>
               <span>Trial {item.trial!.trial}</span>
@@ -297,34 +228,10 @@ const Strip = memo(function Strip({ run, at, group, pivot, columns, eager, open,
       </div>
     </article>
   )
-})
-
-// The runs of one date in a task sheet, or the runs of one task in a model sheet.
-function Parts({ sheet, at, pivot, from = 0, to = sheet.parts.length, open, go }: {
-  sheet: Sheet; at: number; pivot: Pivot; from?: number; to?: number; open: (place: Place) => void; go: Go
-}) {
-  const first = sheet.refs.length ? 1 : 0
-  return sheet.parts.slice(from, to).map((part, i) => (
-    <section className="part" id={`part-${at}-${from + i}`} key={part.name}>
-      <h4 className="part-name">
-        {pivot === "task" ? <time dateTime={part.name}>{day(part.name)}</time> : (
-          <button className="name" title={`Show all models on ${part.name}`} onClick={() => go("task", part.name)}>
-            <TaskName task={part.name} />
-          </button>
-        )}
-      </h4>
-      {part.runs.map(run => {
-        const r = sheet.runs.indexOf(run)
-        return <Strip key={run.id} run={run} at={at} group={first + r} pivot={pivot} columns={sheet.columns}
-          eager={at === 0 && r < 2} open={open} go={go} />
-      })}
-    </section>
-  ))
 }
 
 // The prompt of a task, word for word, and its reference images.
-function Brief({ sheet, at, open }: { sheet: Sheet; at: number; open: (place: Place) => void }) {
-  const task = sheet.name
+function Brief({ task, refs, open }: { task: string; refs?: Group; open: Open }) {
   const [text, setText] = useState(() => promptText(task))
   const [whole, setWhole] = useState(false)
   const [long, setLong] = useState(false)
@@ -352,7 +259,7 @@ function Brief({ sheet, at, open }: { sheet: Sheet; at: number; open: (place: Pl
     return () => size.disconnect()
   }, [text, whole])
 
-  if (!text && !sheet.refs.length) {
+  if (!text && !refs) {
     return (
       <a className="raw" href={promptLink(task)} target="_blank" rel="noopener">
         Prompt <ArrowUpRight aria-hidden="true" />
@@ -360,145 +267,77 @@ function Brief({ sheet, at, open }: { sheet: Sheet; at: number; open: (place: Pl
     )
   }
   return (
-    <div className="brief">
+    <div className="brief" role="group" aria-label="Prompt">
       {text && (
         <div className="prompt">
-          <h4>Prompt</h4>
-          {/* Closed, it leaves out the empty lines. Open, it is the file as written. */}
-          <p ref={body} id={`prompt-${at}`} data-whole={whole}>{whole ? text : text.replace(/\n\s*\n/g, "\n")}</p>
+          <p ref={body} id={`prompt-${task}`} data-whole={whole}>{text}</p>
           {(long || whole) && (
-            <button aria-expanded={whole} aria-controls={`prompt-${at}`} onClick={() => setWhole(!whole)}>
+            <button aria-expanded={whole} aria-controls={`prompt-${task}`} onClick={() => setWhole(!whole)}>
               {whole ? "Show less" : "Show all"}
+              <ChevronDown aria-hidden="true" />
             </button>
           )}
         </div>
       )}
-      {sheet.refs.length > 0 && (
-        <div className="refs">
-          <h4>{sheet.refs.length === 1 ? "Reference" : "References"}</h4>
-          <div data-tiles>
-            {groupsOf(sheet)[0].items.map((item, i) => (
-              <span className="shot" key={item.file}>
-                <Picture item={{ ...item, name: `Reference ${item.name}` }} />
-                <button className="hit" id={`frame-${at}-0-${i}`} aria-label={`Enlarge the reference ${item.name}`}
-                  onClick={() => open({ sheet: at, group: 0, item: i })} />
-              </span>
-            ))}
-          </div>
+      {refs && (
+        <div className="refs" data-tiles>
+          {refs.items.map((item, i) => (
+            <span className="shot" key={item.file}>
+              <Picture item={{ ...item, name: `Reference ${item.name}` }} />
+              <button className="hit" id={`frame-${refs.index}-${i}`} aria-label={`Enlarge the reference ${item.name}`}
+                onClick={() => open({ group: refs.index, item: i })} />
+            </span>
+          ))}
         </div>
       )}
     </div>
   )
 }
 
-const TaskSheet = memo(function TaskSheet({ at, open, go }: { at: number; open: (place: Place) => void; go: Go }) {
-  const sheet = book.task[at]
-  return (
-    <section className="sheet" id={`sheet-${at}`} aria-labelledby={`sheet-name-${at}`}>
-      <header className="sheet-head">
-        <h3 className="title two" id={`sheet-name-${at}`}><TaskName task={sheet.name} /></h3>
-        <Brief sheet={sheet} at={at} open={open} />
-      </header>
-      <Parts sheet={sheet} at={at} pivot="task" open={open} go={go} />
-    </section>
-  )
-})
-
-const ModelSheet = memo(function ModelSheet({ at, open, go }: { at: number; open: (place: Place) => void; go: Go }) {
-  const sheet = book.model[at]
-  return (
-    <section className="sheet" id={`sheet-${at}`} aria-labelledby={`sheet-name-${at}`}>
-      <h2 className="title one" id={`sheet-name-${at}`}><ModelName id={sheet.name} /></h2>
-      {sheet.chapters.map((chapter, i) => (
-        <section className="chapter" id={i ? `chapter-${at}-${i}` : undefined} key={chapter.name}>
-          <h3 className="title two category">{categoryName(chapter.name)}</h3>
-          <Parts sheet={sheet} at={at} pivot="model" from={chapter.first} to={chapter.first + chapter.count} open={open} go={go} />
-        </section>
-      ))}
-    </section>
-  )
-})
-
-type Entry = { key: string; label: React.ReactNode; group?: string; stop: number }
-
-// One level of the header index. It is a row of names. When the row does not fit, it is a menu.
-function Level({ name, order, entries, current, menu, pick }: {
-  name: string; order: "one" | "two"; entries: Entry[]; current: number; menu: boolean; pick: (stop: number) => void
-}) {
-  const list = useRef<HTMLDivElement>(null)
-  const [fits, setFits] = useState(true)
-  const [marker, setMarker] = useState<React.CSSProperties>()
-  const keys = entries.map(entry => entry.key).join("|")
+function Picker({ pivot, sheet, narrow, go }: { pivot: Pivot; sheet: Sheet; narrow: boolean; go: Go }) {
+  const list = useRef<HTMLElement>(null)
+  const tasks = pivot === "task"
+  const label = (name: string) => tasks ? taskName(name) : <ModelName id={name} />
+  const Heading = narrow ? DropdownMenuLabel : "h2"
 
   useLayoutEffect(() => {
-    const element = list.current!
-    function place() {
-      setFits(element.scrollWidth <= element.clientWidth + 1)
-      const button = element.querySelector<HTMLElement>("[aria-current=true]")
-      setMarker(button ? { width: button.offsetWidth, translate: `${button.offsetLeft}px` } : undefined)
-    }
-    place()
-    const size = new ResizeObserver(place)
-    size.observe(element)
-    document.fonts?.ready.then(place)
-    return () => size.disconnect()
-  }, [keys, current])
+    list.current?.querySelector("[aria-current=true]")?.scrollIntoView({ block: "nearest" })
+  }, [sheet, narrow])
 
-  const folded = menu || !fits
-  const heads = entries.map((entry, i) => entry.group && entry.group !== entries[i - 1]?.group ? entry.group : "")
-  return (
-    <div className={`level ${order}`} data-folded={folded}>
-      {/* The row stays in the page when it is folded: its width tells if it fits again. */}
-      <div className="list" ref={list} aria-hidden={folded || undefined} inert={folded || undefined}>
-        {entries.map((entry, i) => (
-          <Fragment key={entry.key}>
-            {heads[i] && <span className="kind">{heads[i]}</span>}
-            <button aria-current={i === current} onClick={() => pick(entry.stop)}>{entry.label}</button>
-          </Fragment>
-        ))}
-        {marker && <i className="marker" style={marker} />}
-      </div>
-      {folded && (entries.length > 1 ? (
-        <DropdownMenu>
-          <DropdownMenuTrigger className="jump" aria-label={`${name}: choose`}>
-            <span>{entries[current]?.group && <i>{entries[current].group} / </i>}{entries[current]?.label}</span>
-            <ChevronDown aria-hidden="true" />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent className="jump-menu" align="start" sideOffset={6} collisionPadding={10}>
-            {entries.map((entry, i) => (
-              <Fragment key={entry.key}>
-                {heads[i] && <DropdownMenuLabel>{heads[i]}</DropdownMenuLabel>}
-                <DropdownMenuItem data-current={i === current} onSelect={() => pick(entry.stop)}>{entry.label}</DropdownMenuItem>
-              </Fragment>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      ) : <span className="jump">{entries[0]?.label}</span>)}
-    </div>
-  )
-}
+  const entries = book[pivot].map((entry, i, sheets) => {
+    const { name, runs } = entry
+    const { category } = taskParts(name)
+    const heading = tasks && (!i || taskParts(sheets[i - 1].name).category !== category)
+    const pick = () => go(pivot, name)
+    const cover = tasks && runs.flatMap(run => run.trials).find(trial => mediaType(trial.file) === "image")
+    const content = (
+      <>
+        {tasks && <span className="cover">{cover ? <Thumb trial={cover} /> : taskParts(name).kind}</span>}
+        {label(name)}
+      </>
+    )
+    return (
+      <Fragment key={name}>
+        {heading && <Heading className="category">{categoryName(category)}</Heading>}
+        {narrow ? (
+          <DropdownMenuItem data-current={entry === sheet} onSelect={pick}>{content}</DropdownMenuItem>
+        ) : (
+          <button title={name} aria-current={entry === sheet} onClick={pick}>{content}</button>
+        )}
+      </Fragment>
+    )
+  })
 
-function Index({ pivot, active, narrow, pick }: { pivot: Pivot; active: number; narrow: boolean; pick: (stop: number) => void }) {
-  const { tops, stops } = nav[pivot]
-  const top = stops[active]?.top ?? 0
-  const category = (name: string) => <span className="category">{categoryName(name)}</span>
-  const one: Entry[] = tops.map((name, i) => ({
-    key: name, stop: stops.findIndex(stop => stop.top === i),
-    label: pivot === "task" ? category(name) : <ModelName id={name} />,
-  }))
-  const two: Entry[] = stops.flatMap((stop, i) => stop.top !== top ? [] : [{
-    key: stop.id, stop: i,
-    label: pivot === "task" ? taskParts(stop.name).name : category(stop.name),
-    group: pivot === "task" ? taskParts(stop.name).kind : undefined,
-  }])
-  // The second row stays when the active entry has one stop only, so the header keeps its height.
-  const deep = stops.length > tops.length
+  if (!narrow) return <nav className="sidebar" ref={list} aria-label={tasks ? "Tasks" : "Models"}>{entries}</nav>
   return (
-    <nav className="index" aria-label={pivot === "task" ? "Categories and tasks" : "Models and categories"}>
-      <Level name={pivot === "task" ? "Category" : "Model"} order="one" entries={one} current={top} menu={narrow} pick={pick} />
-      {deep && <Level name={pivot === "task" ? "Task" : "Category"} order="two" entries={two}
-        current={two.findIndex(entry => entry.stop === active)} menu={narrow} pick={pick} />}
-    </nav>
+    <DropdownMenu>
+      <DropdownMenuTrigger className="jump">
+        <span>{label(sheet.name)}</span><ChevronDown aria-hidden="true" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="jump-menu" align="start" sideOffset={6} collisionPadding={10}>
+        {entries}
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }
 
@@ -578,11 +417,10 @@ function Stage({ item, zoom, setZoom }: { item: Item; zoom: boolean; setZoom: (z
   )
 }
 
-function Viewer({ sheet, pivot, place, move, open, setOpen }: {
-  sheet: Sheet; pivot: Pivot; place: Place
+function Viewer({ groups, pivot, place, move, open, setOpen }: {
+  groups: Group[]; pivot: Pivot; place: Place
   move: (group: number, item: number) => void; open: boolean; setOpen: (open: boolean) => void
 }) {
-  const groups = groupsOf(sheet)
   const group = groups[place.group]
   const item = group.items[place.item]
   const trial = item.trial
@@ -640,8 +478,7 @@ function Viewer({ sheet, pivot, place, move, open, setOpen }: {
           <DialogTitle className="viewer-title" aria-live="polite">
             <b>{trial ? <ModelName id={trial.model} /> : "Reference"}</b>
             <span className="meta">
-              <span><TaskName task={trial?.task ?? sheet.name} full /></span>
-              {trial?.date && <span>{day(trial.date)}</span>}
+              <span>{group.task}</span>
               {trial ? <span>Trial {trial.trial}</span> : <span>{item.name}</span>}
               {trial?.effort && <span title="Reasoning effort">{trial.effort}</span>}
             </span>
@@ -654,25 +491,19 @@ function Viewer({ sheet, pivot, place, move, open, setOpen }: {
                 {zoom ? <ZoomOut /> : <ZoomIn />}
               </Button>
             )}
-            <Button asChild size="icon">
-              <a href={source(item.file)} target="_blank" rel="noopener" aria-label="Open the file in a new tab" title="Open the file in a new tab">
-                <ArrowUpRight />
-              </a>
-            </Button>
             <Button size="icon" aria-label="Previous picture" disabled={at <= 0} onClick={() => step(-1)}><ArrowLeft /></Button>
             <Button size="icon" aria-label="Next picture" disabled={at === flat.length - 1} onClick={() => step(1)}><ArrowRight /></Button>
             <DialogClose asChild><Button size="icon" aria-label="Close"><X /></Button></DialogClose>
           </div>
         </header>
         <Stage item={item} zoom={zoom} setZoom={setZoom} />
-        <aside className="map" ref={map} aria-label={`All pictures of ${pivot === "task" ? sheet.name : modelName(sheet.name)}`}>
+        <aside className="map" ref={map} aria-label="All pictures">
           {groups.map((g, i) => (
-            <div className="map-run" key={g.key} data-current={i === place.group}>
+            <div className="map-run" key={i} data-current={i === place.group}>
               <p>
-                <b>{!g.run ? "References" : pivot === "task" ? <ModelName id={g.run.model} /> : <TaskName task={g.run.task} />}</b>
-                {g.run?.date && <time dateTime={g.run.date}>{day(g.run.date, false)}</time>}
+                <b>{!g.run ? `References: ${taskName(g.task)}` : pivot === "task" ? <ModelName id={g.run.model} /> : taskName(g.task)}</b>
               </p>
-              <div className="frames" style={{ "--n": Math.max(sheet.columns, g.run ? 0 : Math.min(g.items.length, 4)) } as React.CSSProperties}>
+              <div className="frames" style={{ "--n": Math.max(3, Math.min(g.items.length, 4)) } as React.CSSProperties}>
                 {g.items.map((entry, t) => {
                   const shown = i === place.group && t === place.item
                   return (
@@ -729,128 +560,122 @@ function useNarrow() {
   return narrow
 }
 
-function App() {
-  const [pivot, setPivot] = useState(() => readAddress().pivot)
-  const [active, setActive] = useState(0)
+function Results({ pivot, sheet, go }: { pivot: Pivot; sheet: Sheet; go: Go }) {
+  const { groups, sections } = useMemo(() => pictures(sheet), [sheet])
   const [place, setPlace] = useState<Place | null>(null)
   const [viewing, setViewing] = useState(false)
-  const target = useRef<{ name: string; part: string } | null>({ name: readAddress().name, part: "" })
-  const header = useRef<HTMLElement>(null)
-  const shown = useRef(pivot)
-  const narrow = useNarrow()
-  const { tops, stops } = nav[pivot]
-  shown.current = pivot
-
-  const go = useCallback<Go>((next, name, part = "") => {
-    const stop = stopOf(next, name)
-    if (stop < 0) return
-    if (shown.current === next) return jump(next, stop, part, glide())
-    target.current = { name, part }
-    setPivot(next)
-  }, [])
-
-  const open = useCallback((next: Place) => {
+  const models = pivot === "model"
+  const categories = new Set(sections.map(section => taskParts(section.task).category))
+  function open(next: Place) {
     setPlace(next)
     setViewing(true)
-  }, [])
+  }
 
-  // Sheets stop below the header, which is taller on a phone.
-  useLayoutEffect(() => {
-    const bar = header.current!
-    const measure = () => document.documentElement.style.setProperty("--bar", `${bar.offsetHeight}px`)
-    const size = new ResizeObserver(measure)
-    size.observe(bar)
-    measure()
-    return () => size.disconnect()
-  }, [])
+  return (
+    <main onKeyDown={tiles} data-view={pivot}>
+      {sections.map(({ task, refs, runs }, i) => {
+        const { category } = taskParts(task)
+        const first = categories.size > 1 && (!i || category !== taskParts(sections[i - 1].task).category)
+        const effort = models && effortOf(runs[0].run.trials)
+        return (
+          <section className="result" data-task={task} key={task}>
+            {first && <p className="category">{categoryName(category)}</p>}
+            <div className="task-title">
+              <h2>{models ? (
+                <button className="name" title={`Show all models on ${task}`} onClick={() => go("task", task)}>
+                  {taskName(task)}
+                </button>
+              ) : taskName(task)}</h2>
+              {effort && <span className="effort" title="Reasoning effort">{effort}</span>}
+            </div>
+            <Brief task={task} refs={refs} open={open} />
+            {runs.map(group => <Strip key={group.index} group={group} pivot={pivot} open={open} go={go} />)}
+          </section>
+        )
+      })}
+      {place && (
+        <Viewer groups={groups} pivot={pivot} place={place} open={viewing} setOpen={setViewing}
+          move={(group, item) => setPlace({ group, item })} />
+      )}
+    </main>
+  )
+}
 
-  // A new view starts at its top, or at the place that a link names.
-  useLayoutEffect(() => {
-    const want = target.current
-    target.current = null
-    const stop = want ? stopOf(pivot, want.name) : -1
-    document.documentElement.style.setProperty("--bar", `${header.current!.offsetHeight}px`)
-    if (stop >= 0) jump(pivot, stop, want!.part, "instant")
-    else window.scrollTo({ top: 0, behavior: "instant" })
-    setActive(Math.max(stop, 0))
-  }, [pivot])
+function App() {
+  const [{ pivot, name }, setAddress] = useState(readAddress)
+  const sheet = book[pivot].find(entry => entry.name === name) ?? book[pivot][0]
+  const narrow = useNarrow()
+  const target = useRef("")
+  const picker = book[pivot].length > 1
 
-  // The active stop is the last one that starts above a line under the header.
+  const go: Go = (next, id, focus = "") => {
+    if (next === pivot && id === sheet.name) return window.scrollTo({ top: 0, behavior: glide() })
+    target.current = focus
+    location.hash = `${next}/${id.split("/").map(encodeURIComponent).join("/")}`
+  }
+
+  // Changing the grouping keeps the task or model that is currently in view.
+  function switchTo(value: string) {
+    if (value !== "model" && value !== "task") return
+    const entries = document.querySelectorAll<HTMLElement>(`main [data-${value}]`)
+    const current = [...entries].find(el => el.getBoundingClientRect().bottom > innerHeight * .25)
+    go(value, current?.dataset[value] ?? book[value][0].name, value === "model" ? sheet.name : "")
+  }
+
   useEffect(() => {
-    let frame = 0
-    function update() {
-      frame = 0
-      const line = header.current!.offsetHeight + innerHeight * .22
-      let current = 0
-      stops.forEach((stop, i) => {
-        const element = document.getElementById(stop.id)
-        if (element && element.getBoundingClientRect().top <= line) current = i
-      })
-      if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = stops.length - 1
-      setActive(current)
-    }
-    const queue = () => { frame ||= requestAnimationFrame(update) }
-    addEventListener("scroll", queue, { passive: true })
-    addEventListener("resize", queue)
-    return () => {
-      removeEventListener("scroll", queue)
-      removeEventListener("resize", queue)
-      cancelAnimationFrame(frame)
-    }
-  }, [stops])
-
-  useEffect(() => {
-    const stop = stops[active]
-    if (stop && (scrollY > 0 || location.hash)) writeAddress(pivot, pivot === "task" ? stop.name : tops[stop.top])
-  }, [pivot, active, stops, tops])
-
-  // An address that you type or go back to.
-  useEffect(() => {
-    const read = () => {
-      const { pivot: next, name } = readAddress()
-      go(next, name)
-    }
+    const read = () => setAddress(readAddress())
     addEventListener("hashchange", read)
     return () => removeEventListener("hashchange", read)
-  }, [go])
+  }, [])
 
-  const sheet = place && book[pivot][place.sheet]
+  useLayoutEffect(() => {
+    const task = target.current
+    target.current = ""
+    const main = document.querySelector("main")!
+    const section = task && [...main.querySelectorAll<HTMLElement>("[data-task]")].find(el => el.dataset.task === task)
+    if (!section || section === main.firstElementChild) return void window.scrollTo(0, 0)
+    // Images above the chosen task can finish loading after the view changes.
+    const align = () => { section.scrollIntoView({ block: "start" }) }
+    align()
+    const size = new ResizeObserver(align)
+    size.observe(main)
+    const inputs = ["wheel", "touchstart", "pointerdown", "keydown"]
+    const stop = () => {
+      size.disconnect()
+      clearTimeout(limit)
+      inputs.forEach(name => removeEventListener(name, stop, true))
+    }
+    const limit = setTimeout(stop, 5000)
+    inputs.forEach(name => addEventListener(name, stop, { capture: true, passive: true }))
+    return stop
+  }, [sheet])
+
   return (
     <>
-      <header className="top" ref={header}>
+      <header className="top">
         <div className="top-row">
           <h1><img src="logo.svg" alt="" />iykwim</h1>
-          {rows.length > 0 && <>
-            {stops.length > 1 && <Index pivot={pivot} active={active} narrow={narrow} pick={stop => jump(pivot, stop, "", glide())} />}
-            <ToggleGroup type="single" value={pivot} aria-label="Group the results"
-              onValueChange={value => { if (value) setPivot(value as Pivot) }}>
+          {sheet && <>
+            {picker && narrow && <Picker pivot={pivot} sheet={sheet} narrow go={go} />}
+            {!picker && pivot === "model" && <ModelName id={sheet.name} />}
+            <ToggleGroup type="single" value={pivot} aria-label="Group the results" onValueChange={switchTo}>
               <ToggleGroupItem value="task">Tasks</ToggleGroupItem>
               <ToggleGroupItem value="model">Models</ToggleGroupItem>
             </ToggleGroup>
           </>}
         </div>
       </header>
-      {rows.length ? (
-        <main key={pivot} data-long={stops.length > 1} onKeyDown={tiles}>
-          <p className="intro">Each model gets the same prompt three times, with no help and no repairs. Nothing is scored.</p>
-          {pivot === "task" ? book.chapters.map((chapter, c) => (
-            <section className="chapter" id={`chapter-${c}`} key={chapter.name}>
-              <h2 className="title one category">{categoryName(chapter.name)}</h2>
-              {book.task.slice(chapter.first, chapter.first + chapter.count).map((item, i) =>
-                <TaskSheet key={item.name} at={chapter.first + i} open={open} go={go} />)}
-            </section>
-          )) : book.model.map((item, i) => <ModelSheet key={item.name} at={i} open={open} go={go} />)}
-        </main>
+      {sheet ? (
+        <div className="browser">
+          {picker && !narrow && <Picker pivot={pivot} sheet={sheet} narrow={false} go={go} />}
+          <Results key={`${pivot}/${sheet.name}`} pivot={pivot} sheet={sheet} go={go} />
+        </div>
       ) : (
         <main className="empty">
           <img src="empty.svg" alt="" />
           <h2>No trials yet</h2>
           <p>Tell an agent in this project: <code>run all</code></p>
         </main>
-      )}
-      {place && sheet && (
-        <Viewer sheet={sheet} pivot={pivot} place={place} open={viewing} setOpen={setViewing}
-          move={(group, item) => setPlace({ sheet: place.sheet, group, item })} />
       )}
     </>
   )
