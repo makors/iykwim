@@ -43,10 +43,12 @@ Most tasks need no special software. Some prompts name a skill with `$`, for exa
 
 | model | provider | provider model |
 | --- | --- | --- |
-| fable-5.2 | claudeAgent | claude-fable-5-2 |
-| opus-5.5 | claudeAgent | claude-opus-5-5 |
+| fable-5.2 | acpRegistry_devin | claude-fable-5-2-medium (`thought_level: xhigh`) |
+| opus-5.5 | acpRegistry_devin | claude-opus-5-5-medium (`thought_level: xhigh`) |
 | gpt-6.3-astra | codex | gpt-6.3-astra |
 | gemini-4-neon | antigravity | gemini-4-neon |
+
+Do not use Claude Code (`claudeAgent`) for the trials. Run the Claude models in Devin. A trial that ran in Devin gets `harness: "devin"` on its line in `viewer/results.js`.
 
 The viewer has two more hand-edited files. `viewer/tasks.js` has the title, the prompt, word for word, and the names of the reference files of each task. Write a title as the kind of work, then the subject in brackets: `Branding (Devtool)`, `Poster (MTA)`: when you add or change a task, change it there too. `viewer/models.js` has the name and the icon of each model: when you add a model to the table, add it there too.
 

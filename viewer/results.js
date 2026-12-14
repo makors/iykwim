@@ -15,4 +15,8 @@ window.RESULTS = [
   { task: "creative/logo/devtool", model: "gpt-6.3-astra", date: "2026-12-13", trial: 1, file: "runs/creative/logo/devtool/refs/gpt-6.3-astra/1/brand.svg", size: [1600, 1000], refs: true, effort: "xhigh", seconds: 422, tokens: 1576723, cost: 4.05 },
   { task: "creative/logo/devtool", model: "gpt-6.3-astra", date: "2026-12-13", trial: 2, file: "runs/creative/logo/devtool/refs/gpt-6.3-astra/2/brand.svg", size: [1600, 1000], refs: true, effort: "xhigh", seconds: 469, tokens: 2608774, cost: 5.34 },
   { task: "creative/logo/devtool", model: "gpt-6.3-astra", date: "2026-12-13", trial: 3, file: "runs/creative/logo/devtool/refs/gpt-6.3-astra/3/brand.svg", size: [1600, 1080], refs: true, effort: "xhigh", seconds: 454, tokens: 2075604, cost: 4.85 },
+  { task: "creative/logo/devtool", model: "opus-5.5", date: "2026-12-13", trial: 1, file: "runs/creative/logo/devtool/refs/opus-5.5/1/brand.svg", size: [1600, 1000], refs: true, effort: "xhigh", seconds: 1085, tokens: 5796515, cost: 4.25 },
+  { task: "creative/logo/devtool", model: "opus-5.5", date: "2026-12-13", trial: 2, file: "runs/creative/logo/devtool/refs/opus-5.5/2/brand.svg", size: [1600, 1000], refs: true, effort: "xhigh", seconds: 1068, tokens: 7398381, cost: 4.62 },
+  { task: "creative/logo/devtool", model: "gemini-4-neon", date: "2026-12-13", trial: 1, file: "runs/creative/logo/devtool/refs/gemini-4-neon/1/brand.svg", size: [1600, 1040], refs: true, effort: "xhigh", seconds: 1053 },
+  { task: "creative/logo/devtool", model: "gemini-4-neon", date: "2026-12-13", trial: 3, file: "runs/creative/logo/devtool/refs/gemini-4-neon/3/brand.svg", size: [1600, 1000], refs: true, effort: "xhigh", seconds: 1064 },
 ];
