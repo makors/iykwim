@@ -65,17 +65,41 @@ function stopOf(pivot: Pivot, name: string) {
   return stops.findIndex(stop => (pivot === "task" ? stop.name : tops[stop.top]) === name)
 }
 
+// A picture above a place can load after the page went there, and it changes the height of the page.
+// The page keeps its place for some seconds, or until you scroll, touch or press a key.
+let release = () => {}
+function hold(place: () => void) {
+  release()
+  const main = document.querySelector("main")
+  if (!main) return
+  const size = new ResizeObserver(place)
+  const inputs = ["wheel", "touchstart", "pointerdown", "keydown"]
+  const stop = () => {
+    size.disconnect()
+    clearTimeout(timer)
+    inputs.forEach(name => removeEventListener(name, stop, true))
+  }
+  const timer = setTimeout(stop, 5000)
+  inputs.forEach(name => addEventListener(name, stop, { capture: true, passive: true }))
+  size.observe(main)
+  release = stop
+}
+
 // In the model view, `part` is a task: the page goes to the runs of that task.
 function jump(pivot: Pivot, index: number, part: string, behavior: ScrollBehavior) {
   const stop = nav[pivot].stops[index]
   const parts = pivot === "model" && part ? book.model[stop.top].parts : []
   const at = parts.findIndex(item => item.name === part)
-  const element = document.getElementById(at < 0 ? stop.id : `part-${stop.top}-${at}`)
-  if (!element) return
-  const bar = document.querySelector<HTMLElement>(".top")?.offsetHeight ?? 0
-  // A part has a name that stays below the header. Other stops keep some air above them.
-  const top = index === 0 && at < 0 ? 0 : element.getBoundingClientRect().top + scrollY - bar - (at < 0 ? 28 : 0)
-  window.scrollTo({ top, behavior })
+  const place = () => {
+    const element = document.getElementById(at < 0 ? stop.id : `part-${stop.top}-${at}`)
+    if (!element) return
+    const bar = document.querySelector<HTMLElement>(".top")?.offsetHeight ?? 0
+    // A part has a name that stays below the header. Other stops keep some air above them.
+    const top = index === 0 && at < 0 ? 0 : Math.round(element.getBoundingClientRect().top + scrollY - bar - (at < 0 ? 28 : 0))
+    if (Math.abs(top - scrollY) >= 1) window.scrollTo({ top, behavior })
+  }
+  place()
+  hold(place)
 }
 
 // The address keeps the place: #task/creative/poster/mta or #model/opus-5.5.

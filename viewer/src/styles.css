@@ -45,7 +45,6 @@
   /* The height of the name of a part. It stays below the header while its runs go by. */
   --stick: 44px;
   --gutter: clamp(16px, 3.4vw, 48px);
-  scroll-padding-top: calc(var(--bar) + var(--stick) + 8px);
 }
 #root { display: flex; flex-direction: column; min-height: 100svh }
 body {
@@ -150,6 +149,9 @@ span.jump { padding: 0; border: 0; background: none; color: var(--color-muted-fo
 
 /* The page. Tasks: category, task, date, run. Models: model, category, task, run. */
 main { flex: 1; padding-block: 24px 96px }
+/* What gets the focus stops below the header and the name of its part. This is a margin on the targets,
+   not a padding on the page: with a padding, the browser moves the page when a control in the header gets the focus. */
+main :is(a, button, .strip, .brief) { scroll-margin: calc(var(--bar) + var(--stick) + 8px) 0 12px }
 @keyframes appear { from { opacity: 0 } }
 main { animation: appear 220ms ease-out }
 .intro { max-width: 72ch; margin-bottom: clamp(26px, 2.6vw, 36px); color: var(--color-muted-foreground); font-size: 14px }
@@ -158,6 +160,7 @@ main { animation: appear 220ms ease-out }
 .title.two { font-size: clamp(21px, 1.9vw, 26px); font-weight: 600; line-height: 1.15; letter-spacing: -.04em }
 .title.category { color: #5c5c5c }
 .lead { color: var(--dim); font-weight: 400 }
+.title .model { gap: .3em }
 .title .model img { width: .68em; height: .68em; opacity: .85 }
 
 main > .chapter + .chapter, main > .sheet + .sheet { margin-top: clamp(80px, 9vw, 128px) }
@@ -184,9 +187,9 @@ main[data-long=true] > :last-child > :last-child { min-height: calc(100svh - var
 .refs { flex: none; max-width: 100% }
 .refs > div { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none }
 .refs .shot { flex: none; height: 66px }
-.refs img { width: auto; height: 100%; aspect-ratio: auto 3 / 4; object-fit: cover }
-.refs .blank { height: 100%; gap: 0; padding: 0 14px }
-.refs .blank span { display: none }
+.refs .shot img { width: auto; height: 100%; aspect-ratio: auto 3 / 4 }
+.refs .shot .blank { height: 100%; gap: 0; padding: 0 14px }
+.refs .shot .blank span { display: none }
 
 /* A part is a date in a task, or a task in a model. Its name is the division, with a line to the right edge. */
 .part { margin-top: 22px }
