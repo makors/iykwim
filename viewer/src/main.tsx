@@ -100,6 +100,12 @@ function Blank({ file }: { file: string }) {
   )
 }
 
+// The recorded size keeps the space of a picture before it loads, so the page does not move.
+function ratio(item: Item) {
+  const [w, h] = item.trial?.size ?? []
+  return w && h && h / w <= 2 ? { aspectRatio: `${w} / ${h}` } : undefined
+}
+
 function Picture({ item, eager = false }: { item: Item; eager?: boolean }) {
   const [state, setState] = useState<"loading" | "ready" | "missing">("loading")
   const [tall, setTall] = useState(false)
@@ -118,7 +124,7 @@ function Picture({ item, eager = false }: { item: Item; eager?: boolean }) {
   if (state === "missing") return <Blank file={item.file} />
   return (
     <img ref={image} src={source(item.file)} alt={item.name} loading={eager ? "eager" : "lazy"} decoding="async"
-      data-ready={state === "ready"} data-tall={tall}
+      data-ready={state === "ready"} data-tall={tall} style={ratio(item)}
       onLoad={event => settle(event.currentTarget)} onError={() => setState("missing")} />
   )
 }

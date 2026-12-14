@@ -6,6 +6,7 @@ export type Trial = Usage & {
   trial: number
   file: string
   effort?: string
+  size?: [number, number]
 }
 
 declare global {
