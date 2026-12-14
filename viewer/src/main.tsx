@@ -18,12 +18,10 @@ const canSwitchRefs = rows.some(row => row.refs) && rows.some(row => !row.refs)
 function storedRefs() {
   try { return localStorage.getItem("iykwim-refs") === "on" } catch { return false }
 }
-const withRefs = canSwitchRefs ? storedRefs() : rows.some(row => row.refs)
-function switchRefs() {
-  try { localStorage.setItem("iykwim-refs", withRefs ? "off" : "on") } catch { /* The switch needs storage. */ }
-  location.reload()
-}
-const book = buildSheets(rows.filter(row => Boolean(row.refs) === withRefs))
+const books = [false, true].map(on => buildSheets(rows.filter(row => Boolean(row.refs) === on)))
+// The App component keeps the selection in its state and sets these two before each render.
+let withRefs = canSwitchRefs ? storedRefs() : rows.some(row => row.refs)
+let book = books[+withRefs]
 
 // One picture: a trial, or a reference image that came with a prompt.
 type Item = { file: string; name: string; trial?: Trial }
@@ -634,9 +632,20 @@ function Results({ pivot, sheet, go }: { pivot: Pivot; sheet: Sheet; go: Go }) {
 
 function App() {
   const [{ pivot, name }, setAddress] = useState(readAddress)
+  const [refsOn, setRefsOn] = useState(withRefs)
+  withRefs = refsOn
+  book = books[+refsOn]
   const sheet = book[pivot].find(entry => entry.name === name) ?? book[pivot][0]
   const narrow = useNarrow()
   const target = useRef("")
+  const stay = useRef(false)
+
+  // The other set of results replaces the pictures in place. The page does not load again and keeps its position.
+  function switchRefs() {
+    try { localStorage.setItem("iykwim-refs", refsOn ? "off" : "on") } catch { /* The choice is then for this visit only. */ }
+    stay.current = true
+    setRefsOn(!refsOn)
+  }
   const picker = book[pivot].length > 1
 
   const go: Go = (next, id, focus = "") => {
@@ -662,6 +671,7 @@ function App() {
   useLayoutEffect(() => {
     const task = target.current
     target.current = ""
+    if (stay.current) return void (stay.current = false)
     const main = document.querySelector("main")!
     const section = task && [...main.querySelectorAll<HTMLElement>("[data-task]")].find(el => el.dataset.task === task)
     if (!section || section === main.firstElementChild) return void window.scrollTo(0, 0)
@@ -691,7 +701,7 @@ function App() {
             {!picker && pivot === "model" && <ModelName id={sheet.name} />}
             <div className="controls">
               {canSwitchRefs && (
-                <button className="refs-switch" role="switch" aria-checked={withRefs} onClick={switchRefs}>
+                <button className="refs-switch" role="switch" aria-checked={refsOn} onClick={switchRefs}>
                   References<span aria-hidden="true" />
                 </button>
               )}
@@ -706,7 +716,7 @@ function App() {
       {sheet ? (
         <div className="browser">
           {picker && !narrow && <Picker pivot={pivot} sheet={sheet} narrow={false} go={go} />}
-          <Results key={`${pivot}/${sheet.name}`} pivot={pivot} sheet={sheet} go={go} />
+          <Results key={`${pivot}/${sheet.name}/${refsOn}`} pivot={pivot} sheet={sheet} go={go} />
         </div>
       ) : (
         <main className="empty">
