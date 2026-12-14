@@ -17,7 +17,21 @@ Run each model at `xhigh` reasoning effort unless I name a different level. If a
 
 ## Writing prompts
 
-When you write a new `prompt.md`, prompt literally like me. Short, casual, the way I type in a chat. For example: "Design me a brand for this. Give me the logo, wordmark, font. That's all. Save it as an SVG." No formal sentences, no lists of requirements, no explaining. If I gave you the words, use my words and change nothing.
+When you write a new `prompt.md`, prompt literally like me. Read `tasks/creative/poster/*/prompt.md` first: I wrote those, word for word. Copy that voice. This is one of them:
+
+```
+Try to make a poster like this for a company of your choice - let's go the MTA actually (use their logos / etc)
+
+Think about what makes it better
+
+Also you cant use imagegen, svg only. Think Hard
+
+use the proper fonts
+
+also dont just copy the amex style!~
+```
+
+Short loose lines, one thought each, typed fast. Asides in brackets. No file names, no "save it as", no technical requirements, no tidy grammar. If I gave you the words, use my words and change nothing.
 
 Most tasks need no special software. Some prompts name a skill with `$`, for example `$adobe`. Those skills are in `skills/`. Such a task is opt-in: do not include it in "run `creative/poster`" or "run all" unless I say "with skills" or name the task. Before you start, do the "Find" step of the skill on this machine. If it fails, skip the task and tell me. Give each subagent the skill folder with the prompt, and run one trial at a time.
 
