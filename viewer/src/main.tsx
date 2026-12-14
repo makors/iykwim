@@ -68,18 +68,28 @@ function stopOf(pivot: Pivot, name: string) {
 // A picture above a place can load after the page went there, and it changes the height of the page.
 // The page keeps its place for some seconds, or until you scroll, touch or press a key.
 let release = () => {}
-function hold(place: () => void) {
+function hold(place: (behavior: ScrollBehavior) => void, smooth: boolean) {
   release()
   const main = document.querySelector("main")
   if (!main) return
-  const size = new ResizeObserver(place)
+  // A smooth scroll must come to its end before the page corrects its place.
+  let ready = !smooth
+  const settle = () => {
+    ready = true
+    place("instant")
+  }
+  const size = new ResizeObserver(() => { if (ready) place("instant") })
   const inputs = ["wheel", "touchstart", "pointerdown", "keydown"]
   const stop = () => {
     size.disconnect()
-    clearTimeout(timer)
+    clearTimeout(limit)
+    clearTimeout(end)
+    removeEventListener("scrollend", settle)
     inputs.forEach(name => removeEventListener(name, stop, true))
   }
-  const timer = setTimeout(stop, 5000)
+  const limit = setTimeout(stop, 5000)
+  const end = smooth ? setTimeout(settle, 1500) : undefined
+  if (smooth) addEventListener("scrollend", settle, { once: true })
   inputs.forEach(name => addEventListener(name, stop, { capture: true, passive: true }))
   size.observe(main)
   release = stop
@@ -90,16 +100,22 @@ function jump(pivot: Pivot, index: number, part: string, behavior: ScrollBehavio
   const stop = nav[pivot].stops[index]
   const parts = pivot === "model" && part ? book.model[stop.top].parts : []
   const at = parts.findIndex(item => item.name === part)
-  const place = () => {
+  function target() {
     const element = document.getElementById(at < 0 ? stop.id : `part-${stop.top}-${at}`)
-    if (!element) return
+    if (!element) return scrollY
+    if (index === 0 && at < 0) return 0
     const bar = document.querySelector<HTMLElement>(".top")?.offsetHeight ?? 0
     // A part has a name that stays below the header. Other stops keep some air above them.
-    const top = index === 0 && at < 0 ? 0 : Math.round(element.getBoundingClientRect().top + scrollY - bar - (at < 0 ? 28 : 0))
-    if (Math.abs(top - scrollY) >= 1) window.scrollTo({ top, behavior })
+    return Math.round(element.getBoundingClientRect().top + scrollY - bar - (at < 0 ? 28 : 0))
   }
-  place()
-  hold(place)
+  const place = (how: ScrollBehavior) => {
+    const top = target()
+    if (Math.abs(top - scrollY) >= 1) window.scrollTo({ top, behavior: how })
+  }
+  // A place that is far away comes at once. A smooth scroll to it would load all the pictures on the way.
+  const smooth = behavior === "smooth" && Math.abs(target() - scrollY) <= 2.5 * innerHeight
+  place(smooth ? "smooth" : "instant")
+  hold(place, smooth)
 }
 
 // The address keeps the place: #task/creative/poster/mta or #model/opus-5.5.

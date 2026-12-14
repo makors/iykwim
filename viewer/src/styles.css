@@ -233,12 +233,12 @@ time { color: var(--dim); font-size: 13px; white-space: nowrap }
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   box-shadow: inset 0 0 0 1px #ffffff1c; transition: box-shadow 160ms var(--ease-out);
 }
-.shot img, .map img {
+.shot img, .thumb img {
   display: block; width: 100%; height: auto; aspect-ratio: auto 3 / 4; border-radius: inherit;
   opacity: 0; transition: opacity 240ms ease-out;
 }
 img[data-ready=true] { opacity: 1 }
-.frame img[data-tall=true], .map img[data-tall=true] { aspect-ratio: 1 / 2; object-fit: cover; object-position: top }
+.frame img[data-tall=true], .thumb img[data-tall=true] { aspect-ratio: 1 / 2; object-fit: cover; object-position: top }
 .hit { position: absolute; inset: 0; z-index: 1; width: 100%; border-radius: inherit; cursor: zoom-in }
 /* The ring is inside the picture: a strip that scrolls sideways cuts off what is outside. */
 .hit:focus-visible { outline-offset: -2px; box-shadow: inset 0 0 0 4px #000 }
