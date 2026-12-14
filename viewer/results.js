@@ -2,6 +2,7 @@
 window.RESULTS = [
   { task: "creative/logo/devtool", model: "fable-5.2", date: "2026-12-13", trial: 1, file: "runs/creative/logo/devtool/fable-5.2/1/brand.svg", effort: "xhigh", seconds: 999, tokens: 2114616, cost: 5.77 },
   { task: "creative/logo/devtool", model: "fable-5.2", date: "2026-12-13", trial: 2, file: "runs/creative/logo/devtool/fable-5.2/2/brand.svg", effort: "xhigh", seconds: 1150, tokens: 2377750, cost: 6.46 },
+  { task: "creative/logo/devtool", model: "fable-5.2", date: "2026-12-13", trial: 3, file: "runs/creative/logo/devtool/fable-5.2/3/brand.svg", effort: "xhigh", seconds: 1638, tokens: 4069101, cost: 9.53 },
   { task: "creative/logo/devtool", model: "opus-5.5", date: "2026-12-13", trial: 1, file: "runs/creative/logo/devtool/opus-5.5/1/brand.svg", effort: "xhigh", seconds: 829, tokens: 6285682, cost: 3.71 },
   { task: "creative/logo/devtool", model: "opus-5.5", date: "2026-12-13", trial: 2, file: "runs/creative/logo/devtool/opus-5.5/2/brand.svg", effort: "xhigh", seconds: 840, tokens: 4335019, cost: 3.34 },
   { task: "creative/logo/devtool", model: "opus-5.5", date: "2026-12-13", trial: 3, file: "runs/creative/logo/devtool/opus-5.5/3/brand.svg", effort: "xhigh", seconds: 973, tokens: 5118768, cost: 3.83 },
