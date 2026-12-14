@@ -7,13 +7,18 @@
 <title>iykwim</title>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css">
+<script>
+// The site keeps .js and .css files in the browser for four hours. A new address for each load gets the new files.
+var v = "?v=" + Date.now();
+document.write('<link rel="stylesheet" href="app.css' + v + '">');
+</script>
 </head>
 <body>
 <div id="root"></div>
-<script src="results.js"></script>
-<script src="models.js"></script>
-<script src="tasks.js"></script>
-<script src="app.js"></script>
+<script>
+["results.js", "models.js", "tasks.js", "app.js"].forEach(function (f) {
+  document.write('<script src="' + f + v + '"><\/script>');
+});
+</script>
 </body>
 </html>
