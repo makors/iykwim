@@ -13,7 +13,7 @@ declare global {
   interface Window {
     RESULTS?: Trial[]
     MODELS?: Record<string, { name?: string; icon?: string }>
-    TASKS?: Record<string, { prompt?: string; refs?: string[] }>
+    TASKS?: Record<string, { title?: string; prompt?: string; refs?: string[] }>
   }
 }
 

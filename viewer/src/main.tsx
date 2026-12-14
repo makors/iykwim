@@ -72,6 +72,8 @@ function ModelName({ id }: { id: string }) {
 }
 
 function taskName(task: string) {
+  const title = window.TASKS?.[task]?.title
+  if (title) return title
   const name = taskParts(task).name.replace(/[-_]/g, " ")
   // Preserve acronyms written in the prompt without a list of special cases.
   if (promptText(task).match(/\b[A-Z][A-Z0-9]+\b/g)?.includes(name.toUpperCase())) return name.toUpperCase()

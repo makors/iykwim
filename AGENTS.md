@@ -42,6 +42,6 @@ Most tasks need no special software. Some prompts name a skill with `$`, for exa
 | gpt-6.3-astra | codex | gpt-6.3-astra |
 | gemini-4-neon | antigravity | gemini-4-neon |
 
-The viewer has two more hand-edited files. `viewer/tasks.js` has the prompt, word for word, and the names of the reference files of each task: when you add or change a task, change it there too. `viewer/models.js` has the name and the icon of each model: when you add a model to the table, add it there too.
+The viewer has two more hand-edited files. `viewer/tasks.js` has the title, the prompt, word for word, and the names of the reference files of each task. Write a title as the kind of work, then the subject in brackets: `Branding (Devtool)`, `Poster (MTA)`: when you add or change a task, change it there too. `viewer/models.js` has the name and the icon of each model: when you add a model to the table, add it there too.
 
 To see the results, open `viewer/index.html`. Only after changing the viewer source, run `cd viewer && bun install && bun run build`. New trials need no build.
