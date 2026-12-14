@@ -1,15 +1,15 @@
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { createRoot } from "react-dom/client"
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, ImageOff, X, ZoomIn, ZoomOut } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import {
-  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger,
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import {
-  buildSheets, categoryName, effortOf, mediaType, modelIcon, modelName, promptLink, promptText,
-  source, stats, taskParts, type Pivot, type Run, type Sheet, type Trial, type Usage,
+  buildSheets, mediaType, modelIcon, modelName, promptLink, promptText,
+  source, stats, taskParts, type Pivot, type Run, type Sheet, type Trial,
 } from "./results"
 
 const book = buildSheets(window.RESULTS ?? [])
@@ -78,10 +78,17 @@ function taskName(task: string) {
   return name.charAt(0).toUpperCase() + name.slice(1)
 }
 
-function Stats({ usage }: { usage: Usage }) {
-  const items = stats(usage)
+function Stats({ trial, enlarged = false }: { trial: Trial; enlarged?: boolean }) {
+  const items = stats(trial)
+  if (enlarged && trial.effort && trial.effort !== "xhigh") items.push({ label: "effort", value: trial.effort })
   if (!items.length) return null
-  return <span className="stats">{items.map(item => <span key={item.label}>{item.value}</span>)}</span>
+  return (
+    <figcaption className="stats">
+      {items.map(({ label, value }) => (
+        <span key={label} title={label}><span className="sr-only">{label}: </span>{value}</span>
+      ))}
+    </figcaption>
+  )
 }
 
 function Blank({ file }: { file: string }) {
@@ -157,7 +164,6 @@ function Strip({ group, pivot, open, go }: {
   const scroller = useRef<HTMLDivElement>(null)
   // The trials in view. A narrow screen shows one or two, and the strip scrolls sideways.
   const [view, setView] = useState({ first: 0, count: run.trials.length })
-  const effort = pivot === "task" && effortOf(run.trials)
 
   useEffect(() => {
     const element = scroller.current!
@@ -197,7 +203,6 @@ function Strip({ group, pivot, open, go }: {
               onClick={() => go("model", run.model, run.task)}>
               <ModelName id={run.model} />
             </button>
-            {effort && <span className="effort" title="Reasoning effort">{effort}</span>}
           </h3>
         )}
         {view.count < run.trials.length && (
@@ -219,10 +224,7 @@ function Strip({ group, pivot, open, go }: {
               <button className="hit" id={`frame-${index}-${t}`} aria-label={`Enlarge ${item.name}`}
                 onClick={() => open({ group: index, item: t })} />
             </div>
-            <figcaption>
-              <span>Trial {item.trial!.trial}</span>
-              <Stats usage={item.trial!} />
-            </figcaption>
+            <Stats trial={item.trial!} />
           </figure>
         ))}
       </div>
@@ -298,7 +300,6 @@ function Picker({ pivot, sheet, narrow, go }: { pivot: Pivot; sheet: Sheet; narr
   const list = useRef<HTMLElement>(null)
   const tasks = pivot === "task"
   const label = (name: string) => tasks ? taskName(name) : <ModelName id={name} />
-  const Heading = narrow ? DropdownMenuLabel : "h2"
 
   useLayoutEffect(() => {
     list.current?.querySelector("[aria-current=true]")?.scrollIntoView({ block: "nearest" })
@@ -306,8 +307,7 @@ function Picker({ pivot, sheet, narrow, go }: { pivot: Pivot; sheet: Sheet; narr
 
   const entries = book[pivot].map((entry, i, sheets) => {
     const { name, runs } = entry
-    const { category } = taskParts(name)
-    const heading = tasks && (!i || taskParts(sheets[i - 1].name).category !== category)
+    const newCategory = tasks && i > 0 && taskParts(sheets[i - 1].name).category !== taskParts(name).category
     const pick = () => go(pivot, name)
     const cover = tasks && runs.flatMap(run => run.trials).find(trial => mediaType(trial.file) === "image")
     const content = (
@@ -316,15 +316,14 @@ function Picker({ pivot, sheet, narrow, go }: { pivot: Pivot; sheet: Sheet; narr
         {label(name)}
       </>
     )
-    return (
-      <Fragment key={name}>
-        {heading && <Heading className="category">{categoryName(category)}</Heading>}
-        {narrow ? (
-          <DropdownMenuItem data-current={entry === sheet} onSelect={pick}>{content}</DropdownMenuItem>
-        ) : (
-          <button title={name} aria-current={entry === sheet} onClick={pick}>{content}</button>
-        )}
-      </Fragment>
+    return narrow ? (
+      <DropdownMenuItem key={name} data-new-category={newCategory} data-current={entry === sheet} onSelect={pick}>
+        {content}
+      </DropdownMenuItem>
+    ) : (
+      <button key={name} data-new-category={newCategory} title={name} aria-current={entry === sheet} onClick={pick}>
+        {content}
+      </button>
     )
   })
 
@@ -380,7 +379,7 @@ function Stage({ item, zoom, setZoom }: { item: Item; zoom: boolean; setZoom: (z
   function click(event: React.MouseEvent<HTMLDivElement>) {
     const moved = drag.current?.moved
     drag.current = null
-    const piece = event.currentTarget.firstElementChild
+    const piece = event.currentTarget.querySelector(".piece")
     if (moved || !piece) return
     const edge = piece.getBoundingClientRect()
     const x = (event.clientX - edge.left) / edge.width, y = (event.clientY - edge.top) / edge.height
@@ -405,14 +404,17 @@ function Stage({ item, zoom, setZoom }: { item: Item; zoom: boolean; setZoom: (z
         start.moved = true
         event.currentTarget.scrollTo({ left: start.left - x, top: start.top - y, behavior: "instant" })
       }}>
-      {kind === "page" ? <iframe key={item.file} sandbox="allow-scripts" src={source(item.file)} title={item.name} />
-        : !image ? <Blank file={item.file} />
-        : (
-          <span className="piece" style={{ "--ratio": ratio, width: zoom && fit ? fit * scale : undefined } as React.CSSProperties}>
-            <img src={source(item.file)} alt={item.name} draggable={false} onError={() => setFailed(item.file)}
-              onLoad={({ currentTarget: img }) => { if (img.naturalHeight) setNatural({ w: img.naturalWidth, h: img.naturalHeight }) }} />
-          </span>
-        )}
+      <figure>
+        {kind === "page" ? <iframe key={item.file} sandbox="allow-scripts" src={source(item.file)} title={item.name} />
+          : !image ? <Blank file={item.file} />
+          : (
+            <span className="piece" style={{ "--ratio": ratio, width: zoom && fit ? fit * scale : undefined } as React.CSSProperties}>
+              <img src={source(item.file)} alt={item.name} draggable={false} onError={() => setFailed(item.file)}
+                onLoad={({ currentTarget: img }) => { if (img.naturalHeight) setNatural({ w: img.naturalWidth, h: img.naturalHeight }) }} />
+            </span>
+          )}
+        {item.trial && !zoom && <Stats trial={item.trial} enlarged />}
+      </figure>
     </div>
   )
 }
@@ -476,14 +478,10 @@ function Viewer({ groups, pivot, place, move, open, setOpen }: {
         }}>
         <header className="viewer-bar">
           <DialogTitle className="viewer-title" aria-live="polite">
-            <b>{trial ? <ModelName id={trial.model} /> : "Reference"}</b>
-            <span className="meta">
-              <span>{group.task}</span>
-              {trial ? <span>Trial {trial.trial}</span> : <span>{item.name}</span>}
-              {trial?.effort && <span title="Reasoning effort">{trial.effort}</span>}
-            </span>
+            <span>{taskName(group.task)}</span>
+            {trial ? <ModelName id={trial.model} /> : <span>Reference</span>}
+            <span className="sr-only">{trial ? `Trial ${trial.trial}` : item.name}</span>
           </DialogTitle>
-          {trial && <Stats usage={trial} />}
           <div className="viewer-actions">
             {image && (
               <Button size="icon" aria-label={zoom ? "Make the picture smaller" : "Make the picture larger"}
@@ -500,9 +498,9 @@ function Viewer({ groups, pivot, place, move, open, setOpen }: {
         <aside className="map" ref={map} aria-label="All pictures">
           {groups.map((g, i) => (
             <div className="map-run" key={i} data-current={i === place.group}>
-              <p>
-                <b>{!g.run ? `References: ${taskName(g.task)}` : pivot === "task" ? <ModelName id={g.run.model} /> : taskName(g.task)}</b>
-              </p>
+              {groups.length > 1 && (
+                <p>{!g.run ? "References" : pivot === "task" ? <ModelName id={g.run.model} /> : taskName(g.task)}</p>
+              )}
               <div className="frames" style={{ "--n": Math.max(3, Math.min(g.items.length, 4)) } as React.CSSProperties}>
                 {g.items.map((entry, t) => {
                   const shown = i === place.group && t === place.item
@@ -565,7 +563,6 @@ function Results({ pivot, sheet, go }: { pivot: Pivot; sheet: Sheet; go: Go }) {
   const [place, setPlace] = useState<Place | null>(null)
   const [viewing, setViewing] = useState(false)
   const models = pivot === "model"
-  const categories = new Set(sections.map(section => taskParts(section.task).category))
   function open(next: Place) {
     setPlace(next)
     setViewing(true)
@@ -573,26 +570,17 @@ function Results({ pivot, sheet, go }: { pivot: Pivot; sheet: Sheet; go: Go }) {
 
   return (
     <main onKeyDown={tiles} data-view={pivot}>
-      {sections.map(({ task, refs, runs }, i) => {
-        const { category } = taskParts(task)
-        const first = categories.size > 1 && (!i || category !== taskParts(sections[i - 1].task).category)
-        const effort = models && effortOf(runs[0].run.trials)
-        return (
-          <section className="result" data-task={task} key={task}>
-            {first && <p className="category">{categoryName(category)}</p>}
-            <div className="task-title">
-              <h2>{models ? (
-                <button className="name" title={`Show all models on ${task}`} onClick={() => go("task", task)}>
-                  {taskName(task)}
-                </button>
-              ) : taskName(task)}</h2>
-              {effort && <span className="effort" title="Reasoning effort">{effort}</span>}
-            </div>
-            <Brief task={task} refs={refs} open={open} />
-            {runs.map(group => <Strip key={group.index} group={group} pivot={pivot} open={open} go={go} />)}
-          </section>
-        )
-      })}
+      {sections.map(({ task, refs, runs }) => (
+        <section className="result" data-task={task} key={task}>
+          <h2 className="task-title">{models ? (
+            <button className="name" title={`Show all models on ${task}`} onClick={() => go("task", task)}>
+              {taskName(task)}
+            </button>
+          ) : taskName(task)}</h2>
+          <Brief task={task} refs={refs} open={open} />
+          {runs.map(group => <Strip key={group.index} group={group} pivot={pivot} open={open} go={go} />)}
+        </section>
+      ))}
       {place && (
         <Viewer groups={groups} pivot={pivot} place={place} open={viewing} setOpen={setViewing}
           move={(group, item) => setPlace({ group, item })} />

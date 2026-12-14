@@ -44,9 +44,6 @@ export function taskParts(id: string) {
   return { category: "", kind: "", name: id }
 }
 
-// A category is a plain word, so it can have a capital letter without a table of names.
-export const categoryName = (category: string) => category ? category.replace(/[-_]/g, " ") : "other"
-
 // The position at which each name first occurs.
 function ranks(names: string[]) {
   const seen = new Map<string, number>()
@@ -79,11 +76,6 @@ export const modelName = (id: string) => window.MODELS?.[id]?.name || id
 export const modelIcon = (id: string) => window.MODELS?.[id]?.icon || ""
 export const promptText = (task: string) => (window.TASKS?.[task]?.prompt ?? "").trim()
 
-// The effort is almost always the same for all trials of a run.
-export function effortOf(trials: Trial[]) {
-  return [...new Set(trials.map(trial => trial.effort).filter(Boolean))].join(", ")
-}
-
 export function duration(seconds: number) {
   const s = Math.round(seconds)
   if (s < 60) return `${s}s`
@@ -106,7 +98,7 @@ export function money(amount: number) {
 export function stats({ seconds, tokens, cost }: Usage) {
   return [
     seconds != null && { label: "time", value: duration(seconds) },
-    tokens != null && { label: "tokens", value: `${tokenCount(tokens)} tok` },
+    tokens != null && { label: "tokens", value: tokenCount(tokens) },
     cost != null && { label: "cost", value: money(cost) },
   ].filter(item => item !== false)
 }
