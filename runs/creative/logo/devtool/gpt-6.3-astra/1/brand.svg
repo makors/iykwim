@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 1120" role="img" aria-labelledby="title description" fill-rule="evenodd">
+  <title id="title">Lathe</title>
+  <desc id="description">Brand sheet for Lathe, a monorepo build tool. Three turning discs form an orange spindle beside the Lathe wordmark. A reversed symbol and a specimen of Lathe Sans Bold appear below.</desc>
+
+  <defs>
+    <g id="spindle">
+      <path d="M-86.4 0a42.4 80 0 1 0 84.8 0a42.4 80 0 1 0 -84.8 0Z M-61.384 0a17.384 32.8 0 1 0 34.768 0a17.384 32.8 0 1 0 -34.768 0Z"/>
+      <path d="M-11.7727 -76.8544A42.4 80 0 1 1 -11.7727 76.8544A51.94 98 0 0 0 -11.7727 -76.8544Z"/>
+      <path d="M32.2273 -76.8544A42.4 80 0 1 1 32.2273 76.8544A51.94 98 0 0 0 32.2273 -76.8544Z"/>
+    </g>
+
+    <!-- Lathe Sans Bold. Cap height 200, x-height 150, baseline 200. -->
+    <path id="letter-0" d="M82.5 -3C135 -3 165 36 165 100C165 164 135 203 82.5 203C30 203 0 164 0 100C0 36 30 -3 82.5 -3ZM82.5 33C57 33 43 55 43 100C43 145 57 167 82.5 167C108 167 122 145 122 100C122 55 108 33 82.5 33Z"/>
+    <path id="letter-1" d="M0 31L54 0H91V200H49V43L0 71Z"/>
+    <path id="letter-2" d="M1 200V168L77 101C96 84 104 74 104 59C104 42 93 32 75 32C55 32 43 44 43 66H1C1 23 30 -3 76 -3C119 -3 147 21 147 57C147 84 133 102 106 125L60 164H148V200Z"/>
+    <path id="letter-3" d="M0 137H42C43 156 56 167 77 167C97 167 110 157 110 140C110 124 97 115 75 115H54V82H74C93 82 105 72 105 57C105 42 94 32 76 32C56 32 45 44 44 61H3C4 22 33 -3 77 -3C120 -3 147 20 147 54C147 75 135 90 115 97C139 102 153 119 153 143C153 179 123 203 77 203C30 203 1 178 0 137Z"/>
+    <path id="letter-4" d="M0 126L88 0H140V124H166V159H140V200H99V159H0ZM98 124V45L43 124Z"/>
+    <path id="letter-5" d="M0 143H42C44 158 57 167 74 167C94 167 107 153 107 132C107 111 94 97 74 97C60 97 49 103 43 113H4L14 0H139V36H48L44 78C54 69 68 64 85 64C124 64 150 91 150 131C150 174 120 203 74 203C32 203 3 179 0 143Z"/>
+    <path id="letter-6" d="M151 54H109C106 40 96 32 80 32C55 32 41 54 40 96C50 80 67 71 89 71C127 71 154 98 154 136C154 175 124 203 79 203C28 203 0 168 0 105C0 35 29 -3 81 -3C120 -3 146 19 151 54ZM78 104C58 104 44 117 44 136C44 155 58 169 78 169C98 169 112 155 112 136C112 117 98 104 78 104Z"/>
+    <path id="letter-7" d="M0 0H145V34L67 200H21L101 37H0Z"/>
+    <path id="letter-8" d="M77.5 203C30 203 0 181 0 145C0 122 13 104 35 96C17 88 7 73 7 54C7 20 35 -3 77.5 -3C120 -3 148 20 148 54C148 73 138 88 120 96C142 104 155 122 155 145C155 181 125 203 77.5 203ZM77.5 30C60 30 49 40 49 55C49 70 60 80 77.5 80C95 80 106 70 106 55C106 40 95 30 77.5 30ZM77.5 113C57 113 43 124 43 141C43 158 57 169 77.5 169C98 169 112 158 112 141C112 124 98 113 77.5 113Z"/>
+    <path id="letter-9" d="M3 146H45C48 160 58 168 74 168C99 168 113 146 114 104C104 120 87 129 65 129C27 129 0 102 0 64C0 25 30 -3 75 -3C126 -3 154 32 154 95C154 165 125 203 73 203C34 203 8 181 3 146ZM76 96C96 96 110 83 110 64C110 45 96 31 76 31C56 31 42 45 42 64C42 83 56 96 76 96Z"/>
+    <path id="letter-A" d="M0 200L72 0H123L195 200H150L136 158H58L44 200ZM69 123H125L97 40Z"/>
+    <path id="letter-B" d="M0 0H88C132 0 155 19 155 53C155 74 144 88 126 95C149 101 161 117 161 142C161 179 135 200 91 200H0ZM43 35V81H83C102 81 112 73 112 58C112 43 102 35 83 35ZM43 114V165H86C106 165 117 157 117 139C117 123 106 114 86 114Z"/>
+    <path id="letter-C" d="M189 129C183 174 149 203 98 203C38 203 0 161 0 100C0 39 39 -3 98 -3C149 -3 183 26 189 71H145C140 47 123 34 98 34C65 34 44 60 44 100C44 140 65 166 98 166C123 166 140 153 145 129Z"/>
+    <path id="letter-D" d="M0 0H75C139 0 178 38 178 100C178 162 139 200 75 200H0ZM43 37V163H73C112 163 134 142 134 100C134 58 112 37 73 37Z"/>
+    <path id="letter-E" d="M0 0H141V36H43V81H133V116H43V164H143V200H0Z"/>
+    <path id="letter-F" d="M0 0H139V37H43V86H131V122H43V200H0Z"/>
+    <path id="letter-G" d="M100 203C40 203 0 161 0 100C0 39 40 -3 100 -3C149 -3 183 23 192 65H147C140 45 124 34 100 34C66 34 44 60 44 100C44 141 66 167 101 167C129 167 149 151 151 126H101V92H193V110C193 166 157 203 100 203Z"/>
+    <path id="letter-H" d="M0 0H43V80H127V0H170V200H127V117H43V200H0Z"/>
+    <path id="letter-I" d="M0 0H43V200H0Z"/>
+    <path id="letter-J" d="M0 132H42C42 154 51 166 70 166C88 166 97 155 97 134V0H140V134C140 179 114 203 70 203C24 203 0 178 0 132Z"/>
+    <path id="letter-K" d="M0 0H43V88L120 0H171L95 86L174 200H122L65 117L43 141V200H0Z"/>
+    <path id="letter-L" d="M0 0H43V163H131V200H0Z"/>
+    <path id="letter-M" d="M0 0H57L109 141L161 0H218V200H177V64L126 200H92L41 64V200H0Z"/>
+    <path id="letter-N" d="M0 0H42L131 132V0H173V200H131L42 68V200H0Z"/>
+    <path id="letter-O" d="M100 -3C160 -3 200 39 200 100C200 161 160 203 100 203C40 203 0 161 0 100C0 39 40 -3 100 -3ZM100 34C66 34 44 60 44 100C44 140 66 166 100 166C134 166 156 140 156 100C156 60 134 34 100 34Z"/>
+    <path id="letter-P" d="M0 0H86C131 0 159 25 159 67C159 109 131 134 86 134H43V200H0ZM43 36V98H82C103 98 115 87 115 67C115 47 103 36 82 36Z"/>
+    <path id="letter-Q" d="M201 204L176 228L142 195C130 200 116 203 100 203C40 203 0 161 0 100C0 39 40 -3 100 -3C160 -3 200 39 200 100C200 130 191 156 172 175ZM100 34C66 34 44 60 44 100C44 140 66 166 100 166L110 165L86 142L111 118L143 148C152 137 156 120 156 100C156 60 134 34 100 34Z"/>
+    <path id="letter-R" d="M0 0H88C133 0 160 25 160 65C160 93 146 114 121 123L163 200H115L78 130H43V200H0ZM43 36V94H84C104 94 116 84 116 65C116 46 104 36 84 36Z"/>
+    <path id="letter-S" d="M0 138H42C44 158 58 168 82 168C104 168 117 159 117 145C117 132 108 125 86 121L59 115C22 107 5 89 5 58C5 22 35 -3 81 -3C126 -3 155 20 157 59H115C113 42 101 32 80 32C60 32 48 41 48 54C48 66 57 72 78 77L106 83C143 91 161 109 161 140C161 179 130 203 81 203C32 203 2 180 0 138Z"/>
+    <path id="letter-T" d="M0 0H166V37H104.5V200H61.5V37H0Z"/>
+    <path id="letter-U" d="M0 0H43V121C43 150 58 166 85 166C112 166 127 150 127 121V0H170V122C170 174 139 203 85 203C31 203 0 174 0 122Z"/>
+    <path id="letter-V" d="M0 0H46L97 151L147 0H192L121 200H71Z"/>
+    <path id="letter-W" d="M0 0H45L79 142L116 0H158L195 142L229 0H273L219 200H173L136 65L100 200H54Z"/>
+    <path id="letter-X" d="M0 200L66 98L2 0H52L93 66L134 0H182L118 98L184 200H134L91 130L48 200Z"/>
+    <path id="letter-Y" d="M0 0H48L94 85L139 0H186L115 125V200H72V125Z"/>
+    <path id="letter-Z" d="M0 0H155V32L54 164H155V200H0V168L101 36H0Z"/>
+    <path id="letter-a" d="M5 98C8 66 34 47 76 47C117 47 141 65 141 103V200H102V181C94 195 77 203 54 203C22 203 1 186 1 158C1 129 20 115 57 110L101 104V101C101 85 92 77 75 77C57 77 47 85 45 98ZM101 131L65 136C49 138 41 144 41 156C41 167 50 174 65 174C86 174 101 161 101 142Z"/>
+    <path id="letter-b" d="M0 0H41V70C50 55 66 47 86 47C126 47 153 79 153 125C153 171 126 203 86 203C65 203 49 194 40 179V200H0ZM76 81C54 81 40 98 40 125C40 152 54 169 76 169C98 169 111 152 111 125C111 98 98 81 76 81Z"/>
+    <path id="letter-c" d="M146 143C141 180 114 203 75 203C30 203 0 172 0 125C0 78 30 47 75 47C114 47 141 70 146 107H105C102 91 91 80 75 80C54 80 42 98 42 125C42 152 54 170 75 170C91 170 102 159 105 143Z"/>
+    <path id="letter-d" d="M112 0H153V200H113V179C104 194 88 203 67 203C27 203 0 171 0 125C0 79 27 47 67 47C87 47 103 55 112 70ZM77 81C55 81 42 98 42 125C42 152 55 169 77 169C99 169 113 152 113 125C113 98 99 81 77 81Z"/>
+    <path id="letter-e" d="M148 136H41C44 159 56 172 77 172C93 172 103 166 108 154H147C140 185 114 203 76 203C30 203 0 173 0 125C0 79 31 47 75 47C121 47 149 78 149 124Q149 131 148 136ZM41 110H108C106 90 94 78 75 78C57 78 44 89 41 110Z"/>
+    <path id="letter-f" d="M0 50H25V43C25 11 41 -5 76 -5H105V27H86Q66 27 66 45V50H103V82H66V200H25V82H0Z"/>
+    <path id="letter-g" d="M113 50H153V192C153 236 125 260 76 260C36 260 8 241 5 211H46C49 222 60 229 77 229C100 229 112 217 112 195V176C103 190 87 198 67 198C27 198 0 168 0 122C0 77 27 47 67 47C88 47 104 56 113 71ZM77 80C55 80 42 96 42 122C42 148 55 165 77 165C99 165 113 148 113 122C113 96 99 80 77 80Z"/>
+    <path id="letter-h" d="M0 0H41V71C50 56 66 47 87 47C120 47 140 69 140 105V200H99V113C99 92 90 81 72 81C53 81 41 95 41 116V200H0Z"/>
+    <path id="letter-i" d="M2 50H43V200H2ZM0 11A22.5 22.5 0 1 0 45 11A22.5 22.5 0 1 0 0 11Z"/>
+    <path id="letter-j" d="M35 50H76V209Q76 257 25 257H0V224H18Q35 224 35 207ZM33 11A22.5 22.5 0 1 0 78 11A22.5 22.5 0 1 0 33 11Z"/>
+    <path id="letter-k" d="M0 0H41V110L94 50H142L86 112L145 200H97L58 141L41 159V200H0Z"/>
+    <path id="letter-l" d="M0 0H41V200H0Z"/>
+    <path id="letter-m" d="M0 50H40V71C48 56 63 47 83 47C104 47 119 56 127 74C137 57 154 47 175 47C205 47 223 67 223 101V200H182V110C182 91 174 81 158 81C142 81 132 93 132 112V200H91V110C91 91 83 81 67 81C51 81 41 93 41 112V200H0Z"/>
+    <path id="letter-n" d="M0 50H40V71C50 56 66 47 87 47C120 47 140 69 140 105V200H99V113C99 92 90 81 72 81C53 81 41 95 41 116V200H0Z"/>
+    <path id="letter-o" d="M76.5 47C123 47 153 78 153 125C153 172 123 203 76.5 203C30 203 0 172 0 125C0 78 30 47 76.5 47ZM76.5 80C55 80 42 97 42 125C42 153 55 170 76.5 170C98 170 111 153 111 125C111 97 98 80 76.5 80Z"/>
+    <path id="letter-p" d="M0 50H40V70C50 55 66 47 86 47C126 47 153 79 153 125C153 171 126 203 86 203C65 203 49 194 40 179V257H0ZM76 81C54 81 40 98 40 125C40 152 54 169 76 169C98 169 111 152 111 125C111 98 98 81 76 81Z"/>
+    <path id="letter-q" d="M113 50H153V257H112V179C104 194 88 203 67 203C27 203 0 171 0 125C0 79 27 47 67 47C87 47 104 56 113 71ZM77 81C55 81 42 98 42 125C42 152 55 169 77 169C99 169 113 152 113 125C113 98 99 81 77 81Z"/>
+    <path id="letter-r" d="M0 50H40V78C47 58 62 48 83 48H94V87H80C56 87 41 99 41 125V200H0Z"/>
+    <path id="letter-s" d="M0 153H40C42 166 52 173 69 173C84 173 93 168 93 158C93 150 87 146 70 143L47 139C18 133 4 119 4 95C4 66 28 47 67 47C104 47 128 64 131 95H92C90 83 81 77 66 77C52 77 44 82 44 91C44 98 50 102 66 105L90 110C120 116 134 129 134 153C134 184 109 203 68 203C27 203 2 185 0 153Z"/>
+    <path id="letter-t" d="M24 50V28L65 0V50H101V82H65V149Q65 166 83 166H101V200H73Q24 200 24 154V82H0V50Z"/>
+    <path id="letter-u" d="M0 50H41V137C41 158 50 169 68 169C87 169 99 155 99 134V50H140V200H100V179C91 194 75 203 54 203C20 203 0 181 0 145Z"/>
+    <path id="letter-v" d="M0 50H44L79 158L114 50H157L102 200H55Z"/>
+    <path id="letter-w" d="M0 50H42L67 152L93 50H129L155 152L180 50H220L176 200H136L110 104L84 200H44Z"/>
+    <path id="letter-x" d="M0 200L52 123L2 50H49L77 95L105 50H150L100 123L152 200H105L75 152L45 200Z"/>
+    <path id="letter-y" d="M0 50H45L80 155L115 50H158L98 210C85 245 71 257 39 257H13V224H32Q50 224 56 208L59 200Z"/>
+    <path id="letter-z" d="M0 50H128V79L51 168H128V200H0V171L77 82H0Z"/>
+  </defs>
+
+  <rect width="1600" height="1120" fill="#f7f6f2"/>
+  <rect y="660" width="1600" height="460" fill="#191919"/>
+  <rect y="660" width="560" height="460" fill="#ff4a12"/>
+
+  <g id="signature" transform="translate(378.608 330) scale(1.09)">
+    <use xlink:href="#spindle" transform="scale(1.175) rotate(-35) scale(-1 1)" fill="#ff4a12"/>
+    <g id="wordmark" fill="#191919">
+      <g aria-label="Lathe" transform="translate(164 -100) scale(1)"><use xlink:href="#letter-L"/><use xlink:href="#letter-a" x="144"/><use xlink:href="#letter-t" x="298"/><use xlink:href="#letter-h" x="414"/><use xlink:href="#letter-e" x="570"/></g>
+    </g>
+  </g>
+
+  <use id="symbol" xlink:href="#spindle" transform="translate(280 890) scale(1.29) rotate(-35) scale(-1 1)" fill="#f7f6f2"/>
+
+  <g id="lathe-sans-bold" fill="#f7f6f2">
+    <g aria-label="Aa" transform="translate(645 753) scale(0.98)"><use xlink:href="#letter-A"/><use xlink:href="#letter-a" x="212"/></g>
+    <g aria-label="Lathe Sans" transform="translate(646 1004) scale(0.115)"><use xlink:href="#letter-L"/><use xlink:href="#letter-a" x="147"/><use xlink:href="#letter-t" x="304"/><use xlink:href="#letter-h" x="423"/><use xlink:href="#letter-e" x="582"/><use xlink:href="#letter-S" x="807"/><use xlink:href="#letter-a" x="990"/><use xlink:href="#letter-n" x="1159"/><use xlink:href="#letter-s" x="1325"/></g>
+    <g aria-label="Bold" transform="translate(923.84 1004) scale(0.115)"><use xlink:href="#letter-B"/><use xlink:href="#letter-o" x="185"/><use xlink:href="#letter-l" x="364"/><use xlink:href="#letter-d" x="431"/></g>
+    <g aria-label="ABCDEFGHIJKLM" transform="translate(1065.36 753) scale(0.16)"><use xlink:href="#letter-A"/><use xlink:href="#letter-B" x="227"/><use xlink:href="#letter-C" x="425"/><use xlink:href="#letter-D" x="654"/><use xlink:href="#letter-E" x="873"/><use xlink:href="#letter-F" x="1059"/><use xlink:href="#letter-G" x="1230"/><use xlink:href="#letter-H" x="1463"/><use xlink:href="#letter-I" x="1678"/><use xlink:href="#letter-J" x="1756"/><use xlink:href="#letter-K" x="1939"/><use xlink:href="#letter-L" x="2148"/><use xlink:href="#letter-M" x="2315"/></g>
+    <g aria-label="NOPQRSTUVWXYZ" transform="translate(1065.36 813.5) scale(0.16)"><use xlink:href="#letter-N"/><use xlink:href="#letter-O" x="214"/><use xlink:href="#letter-P" x="455"/><use xlink:href="#letter-Q" x="647"/><use xlink:href="#letter-R" x="885"/><use xlink:href="#letter-S" x="1086"/><use xlink:href="#letter-T" x="1282"/><use xlink:href="#letter-U" x="1485"/><use xlink:href="#letter-V" x="1690"/><use xlink:href="#letter-W" x="1912"/><use xlink:href="#letter-X" x="2217"/><use xlink:href="#letter-Y" x="2431"/><use xlink:href="#letter-Z" x="2649"/></g>
+    <g aria-label="abcdefghijklm" transform="translate(1065.36 874) scale(0.16)"><use xlink:href="#letter-a"/><use xlink:href="#letter-b" x="184"/><use xlink:href="#letter-c" x="374"/><use xlink:href="#letter-d" x="554"/><use xlink:href="#letter-e" x="745"/><use xlink:href="#letter-f" x="931"/><use xlink:href="#letter-g" x="1065"/><use xlink:href="#letter-h" x="1261"/><use xlink:href="#letter-i" x="1443"/><use xlink:href="#letter-j" x="1498"/><use xlink:href="#letter-k" x="1617"/><use xlink:href="#letter-l" x="1796"/><use xlink:href="#letter-m" x="1881"/></g>
+    <g aria-label="nopqrstuvwxyz" transform="translate(1065.36 934.5) scale(0.16)"><use xlink:href="#letter-n"/><use xlink:href="#letter-o" x="180"/><use xlink:href="#letter-p" x="373"/><use xlink:href="#letter-q" x="562"/><use xlink:href="#letter-r" x="758"/><use xlink:href="#letter-s" x="884"/><use xlink:href="#letter-t" x="1054"/><use xlink:href="#letter-u" x="1192"/><use xlink:href="#letter-v" x="1368"/><use xlink:href="#letter-w" x="1557"/><use xlink:href="#letter-x" x="1807"/><use xlink:href="#letter-y" x="1989"/><use xlink:href="#letter-z" x="2179"/></g>
+    <g aria-label="0123456789" transform="translate(1065.36 995) scale(0.16)"><use xlink:href="#letter-0"/><use xlink:href="#letter-1" x="199"/><use xlink:href="#letter-2" x="331"/><use xlink:href="#letter-3" x="518"/><use xlink:href="#letter-4" x="707"/><use xlink:href="#letter-5" x="912"/><use xlink:href="#letter-6" x="1100"/><use xlink:href="#letter-7" x="1289"/><use xlink:href="#letter-8" x="1465"/><use xlink:href="#letter-9" x="1657"/></g>
+  </g>
+</svg>
