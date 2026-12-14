@@ -150,9 +150,28 @@ function PageThumb({ item, eager = false }: { item: Item; eager?: boolean }) {
   )
 }
 
+// A video plays without sound while it is on the screen.
+function Clip({ item }: { item: Item }) {
+  const video = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const element = video.current!
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) element.play().catch(() => {})
+      else element.pause()
+    }, { threshold: .4 })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+  return <video ref={video} src={source(item.file)} muted loop playsInline preload="metadata" style={ratio(item)} />
+}
+
 function Media({ item, eager }: { item: Item; eager?: boolean }) {
-  const kind = mediaType(item.file)
+  // In the grid, a trial can show a still picture or a short video in place of its page or game.
+  const file = item.trial?.preview ?? item.file
+  if (file !== item.file) item = { ...item, file }
+  const kind = mediaType(file)
   return kind === "image" ? <Picture item={item} eager={eager} />
+    : kind === "video" ? <Clip item={item} />
     : kind === "page" ? <PageThumb item={item} eager={eager} />
     : <Blank file={item.file} />
 }
@@ -160,8 +179,10 @@ function Media({ item, eager }: { item: Item; eager?: boolean }) {
 // The small picture that selects a trial when the strip scrolls sideways.
 function Thumb({ trial }: { trial: Trial }) {
   const [failed, setFailed] = useState(false)
-  if (mediaType(trial.file) !== "image" || failed) return <>{trial.trial}</>
-  return <img src={source(trial.file)} alt="" loading="lazy" onError={() => setFailed(true)} />
+  const file = trial.preview ?? trial.file, kind = mediaType(file)
+  if (kind === "video" && !failed) return <video src={source(file)} muted playsInline preload="metadata" onError={() => setFailed(true)} />
+  if (kind !== "image" || failed) return <>{trial.trial}</>
+  return <img src={source(file)} alt="" loading="lazy" onError={() => setFailed(true)} />
 }
 
 // One run: its trials side by side, each with its own time, tokens and cost.
@@ -414,6 +435,7 @@ function Stage({ item, zoom, setZoom }: { item: Item; zoom: boolean; setZoom: (z
       }}>
       <figure>
         {kind === "page" ? <iframe key={item.file} sandbox="allow-scripts" src={source(item.file)} title={item.name} />
+          : kind === "video" ? <video key={item.file} src={source(item.file)} controls autoPlay loop playsInline />
           : !image ? <Blank file={item.file} />
           : (
             <span className="piece" style={{ "--ratio": ratio, width: zoom && fit ? fit * scale : undefined } as React.CSSProperties}>

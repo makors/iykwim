@@ -197,6 +197,9 @@ main :is(a, button, .strip, .brief, .result) { scroll-margin: calc(var(--bar) + 
   opacity: 0; transition: opacity 240ms ease-out;
 }
 img[data-ready=true] { opacity: 1 }
+.shot video { display: block; width: 100%; height: auto; aspect-ratio: auto 16 / 10; border-radius: inherit; background: #000 }
+.thumbs video, .cover video { display: block; width: 100%; height: 100%; object-fit: cover }
+.stage video { display: block; max-width: 100cqw; max-height: var(--height); border-radius: 4px; background: #000 }
 .frame img[data-tall=true], .thumb img[data-tall=true] { aspect-ratio: 1 / 2; object-fit: cover; object-position: top }
 .hit { position: absolute; inset: 0; z-index: 1; width: 100%; border-radius: inherit; cursor: zoom-in }
 /* The ring is inside the picture: a strip that scrolls sideways cuts off what is outside. */

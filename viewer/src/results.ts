@@ -7,6 +7,7 @@ export type Trial = Usage & {
   file: string
   effort?: string
   size?: [number, number]
+  preview?: string
 }
 
 declare global {
@@ -106,6 +107,7 @@ export function stats({ seconds, tokens, cost }: Usage) {
 
 export function mediaType(file: string) {
   if (/^data:image\/|\.(svg|png|jpe?g|webp|avif|gif)([?#].*)?$/i.test(file)) return "image"
+  if (/\.(mp4|webm|mov|m4v)([?#].*)?$/i.test(file)) return "video"
   if (/\.html?([?#].*)?$/i.test(file) && !/^[a-z][\w+.-]*:/i.test(file.trim())) return "page"
 }
 

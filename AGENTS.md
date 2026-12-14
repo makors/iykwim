@@ -15,6 +15,10 @@ When I say "run `creative/poster/mta`" (or "run `creative/poster`" for all its p
 
 Run each model at `xhigh` reasoning effort unless I name a different level. If a provider has no `xhigh`, use its highest level. `effort` is the level that the subagent really ran at. `size` is the width and height of a picture (for an SVG, from its `viewBox`); the viewer uses it to keep the space before the picture loads. `seconds` is the run time of the subagent thread. `tokens` is all tokens (input, cache, and output) and `cost` is US dollars. Get them from the session log of the subagent (`~/.claude/projects/` or `~/.codex/sessions/`) and the prices in `~/.t3/userdata/usage-model-rates.json`. Leave out a field that you cannot get. Do not guess.
 
+A deliverable can be a picture, a video (`.mp4`, `.webm`), or a web page or game (`.html`). Copy the full folder that the subagent made: a page can use its own scripts, pictures and data files, with relative links. `file` is the entry file. The viewer shows a page in a sandbox, so you can play a game on the site.
+
+For a page or a game, you can add `preview: "runs/.../preview.mp4"` (or a `.png`): the grid shows the preview, and a click opens the real page. Record the preview yourself from the deliverable as it is, 5 to 15 seconds, with no sound. Do not change the deliverable to make it look better.
+
 ## Writing prompts
 
 When you write a new `prompt.md`, prompt literally like me. Read `tasks/creative/poster/*/prompt.md` first: I wrote those, word for word. Copy that voice. This is one of them:
