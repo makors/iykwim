@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+<title id="title">Lathe — Logo, wordmark and typeface</title>
+<desc id="desc">Visual identity for Lathe, a monorepo build tool. The three curved sections of a turning spindle form a forward-leaning L. The Lathe Sans Semibold type specimen shows the full English alphabet and numerals.</desc>
+<defs>
+  <!-- Spindle profile before the 15° shear -->
+  <path id="symbol" d="
+    M-52 -100A76 100 0 0 0 -52 100H-28A76 101.27 0 0 1 -28 -100Z
+    M0 -100A76 100 0 0 0 0 100H24A76 101.27 0 0 1 24 -100Z
+    M52 -100A76 100 0 1 0 128 0H52Z"/>
+
+
+  <path id="digit-0" fill-rule="evenodd" d="M38.7 101.7C14.6 101.7 0 82.4 0 50S14.6 -1.7 38.7 -1.7S77.4 17.6 77.4 50S62.8 101.7 38.7 101.7ZM38.7 84.8C51.4 84.8 58 73.5 58 50S51.4 15.2 38.7 15.2S19.4 26.5 19.4 50S26 84.8 38.7 84.8Z"/>
+  <path id="digit-1" fill-rule="evenodd" d="M0 18.8L26.3 0H42.6V100H23.3V22.8L0 39.4Z"/>
+  <path id="digit-2" fill-rule="evenodd" d="M0 100V85.7L37.7 51.5C47.2 42.7 51.7 37.3 51.7 29C51.7 20.4 45.8 15.1 36.5 15.1C26.2 15.1 19.7 21.8 19 33.2L.7 28.3C3.2 10.2 16.5 -1.7 37 -1.7C57.3 -1.7 71.2 9.6 71.2 28.2C71.2 41.4 64.6 50.3 50.7 62.4L27.3 82.9H72.7V100Z"/>
+  <path id="digit-3" fill-rule="evenodd" d="M0 73.5L18.4 68.6C19.9 79.1 26.7 85.2 37.8 85.2C48 85.2 54.3 79.8 54.3 71.2C54.3 62.7 47.7 57.8 36.2 57.8H25.9V41.9H35.4C45.5 41.9 51.9 36.6 51.9 28.3C51.9 20.2 46 14.9 36.6 14.9C27.2 14.9 20.6 20.7 19.2 29.9L1.5 25.1C4.1 9 17.5 -1.7 37.3 -1.7C57.7 -1.7 71.2 9 71.2 25.6C71.2 36.8 65.3 44.9 55.4 48.7C67.1 51.9 74.3 60.1 74.3 72.6C74.3 90 59.7 101.7 37.8 101.7C17.2 101.7 2.4 90.5 0 73.5Z"/>
+  <path id="digit-4" fill-rule="evenodd" d="M0 79.8V64.2L44.3 0H65.8V63.3H79.6V79.8H65.8V100H47.1V79.8ZM20.4 63.3H47.1V24.1Z"/>
+  <path id="digit-5" fill-rule="evenodd" d="M0 74.3L18.4 69.4C20.3 79.2 26.6 85 36.9 85C47.5 85 54.2 77.7 54.2 66.3C54.2 55.3 47.4 47.9 37.1 47.9C29.2 47.9 23.6 51.1 19.7 57.3L2.5 53.8L8.2 0H68V16.8H24L21.3 39C25.7 34.6 32.5 32.1 41 32.1C60.6 32.1 73.8 45.9 73.8 66.1C73.8 87.6 59.3 101.7 36.7 101.7C17.2 101.7 3 91.4 0 74.3Z"/>
+  <path id="digit-6" fill-rule="evenodd" d="M0 52.7C0 18.5 14.7 -1.7 40.1 -1.7C58.4 -1.7 70.2 7.7 73.5 22.8L55.4 27.7C53.5 19.4 48.3 14.7 39.8 14.7C26.1 14.7 18.4 28.1 18.4 48.2C23.3 40.1 32.3 35.6 43.2 35.6C62.3 35.6 75.4 48.6 75.4 67.5C75.4 87.6 60.2 101.7 38.7 101.7C13 101.7 0 83.6 0 52.7ZM20.7 68.2C20.7 78.3 27.8 85.7 38.5 85.7S56.3 78.3 56.3 68.2S49.2 50.8 38.5 50.8S20.7 58.1 20.7 68.2Z"/>
+  <path id="digit-7" fill-rule="evenodd" d="M0 0H70.4V15.2L31.2 100H10.1L49.6 17.1H0Z"/>
+  <path id="digit-8" fill-rule="evenodd" d="M38 101.7C14.7 101.7 0 90.6 0 72.7C0 61 6.7 52.4 17.9 48.5C8.8 44.6 3 36.5 3 26.2C3 9.4 16.7 -1.7 38 -1.7S73 9.4 73 26.2C73 36.5 67.2 44.6 58.1 48.5C69.3 52.4 76 61 76 72.7C76 90.6 61.3 101.7 38 101.7ZM38 42C47.6 42 53.8 36.4 53.8 28.1S47.6 14.2 38 14.2S22.2 19.8 22.2 28.1S28.4 42 38 42ZM38 85.6C49 85.6 56.4 79.9 56.4 70.9S49 56.2 38 56.2S19.6 61.9 19.6 70.9S27 85.6 38 85.6Z"/>
+  <path id="digit-9" fill-rule="evenodd" d="M75.4 47.3C75.4 81.5 60.7 101.7 35.3 101.7C17 101.7 5.2 92.3 1.9 77.2L20 72.3C21.9 80.6 27.1 85.3 35.6 85.3C49.3 85.3 57 71.9 57 51.8C52.1 59.9 43.1 64.4 32.2 64.4C13.1 64.4 0 51.4 0 32.5C0 12.4 15.2 -1.7 36.7 -1.7C62.4 -1.7 75.4 16.4 75.4 47.3ZM54.7 31.8C54.7 21.7 47.6 14.3 36.9 14.3S19.1 21.7 19.1 31.8S26.2 49.2 36.9 49.2S54.7 41.9 54.7 31.8Z"/>
+  <!-- Lathe Sans Semibold · cap height 100 · x-height 74 -->
+  <path id="letter-A" fill-rule="evenodd" d="M0 100L35.7 0H58.4L94 100H73.6L66.2 78H27.5L20 100ZM32.9 61.8H60.8L46.9 20.1Z"/>
+  <path id="letter-B" fill-rule="evenodd" d="M0 0H42.3C62.3 0 73.7 10.3 73.7 26.3C73.7 36.7 68.3 44.4 59.7 47.6C70 50.2 76 59.5 76 71.4C76 88.9 63.4 100 42.8 100H0ZM19.2 16.1V41.3H39.1C48.9 41.3 54 36.3 54 28.5C54 20.6 48.9 16.1 39.1 16.1ZM19.2 56.6V83.9H40.2C50.7 83.9 56.2 78.7 56.2 70.3C56.2 61.8 50.7 56.6 40.2 56.6Z"/>
+  <path id="letter-C" fill-rule="evenodd" d="M47.8 101.7C19.5 101.7 0 81.3 0 50C0 19.2 19.3 -1.7 47.8 -1.7C69.8 -1.7 85.6 10.4 90.8 30.9L72 35.9C68.8 23.1 60.2 16 47.6 16C30.7 16 19.9 29 19.9 50S30.7 84 47.6 84C60.5 84 69.1 76.7 72.3 63.7L91 68.7C85.9 89.6 70.1 101.7 47.8 101.7Z"/>
+  <path id="letter-D" fill-rule="evenodd" d="M0 0H35.8C66.9 0 85.4 18.6 85.4 50C85.4 81.2 66.9 100 35.8 100H0ZM19.5 17.1V82.9H34.8C54.6 82.9 65.5 71.2 65.5 50C65.5 28.6 54.6 17.1 34.8 17.1Z"/>
+  <path id="letter-E" fill-rule="evenodd" d="M0 0H67.5V16.9H19.4V41.1H63.3V57.7H19.4V83.1H68V100H0Z"/>
+  <path id="letter-F" fill-rule="evenodd" d="M0 0H67.6V17.2H19.5V42.6H62.9V59.6H19.5V100H0Z"/>
+  <path id="letter-G" fill-rule="evenodd" d="M47.9 101.7C18.6 101.7 0 80.8 0 50C0 19.6 19.3 -1.7 48.4 -1.7C70.4 -1.7 85.9 9.5 91.6 27.2L72.7 32.3C68.7 21.6 60.7 15.8 48.3 15.8C30.8 15.8 19.9 29.1 19.9 50C19.9 71.5 30.9 84.7 48.5 84.7C63.4 84.7 73.1 76.1 74.3 61.9H47.9V45.7H93.4V54.2C93.4 83.2 75.3 101.7 47.9 101.7Z"/>
+  <path id="letter-H" fill-rule="evenodd" d="M0 0H19.5V40.4H61.5V0H81V100H61.5V58H19.5V100H0Z"/>
+  <path id="letter-I" fill-rule="evenodd" d="M0 0H19.5V100H0Z"/>
+  <path id="letter-J" fill-rule="evenodd" d="M0 67.9V62.5L19.3 57.3V67.1C19.3 78.4 23.9 84.1 33.2 84.1C42.6 84.1 47.3 78.4 47.3 67.1V0H66.8V67.9C66.8 89.5 54.5 101.7 33.2 101.7C12.2 101.7 0 89.6 0 67.9Z"/>
+  <path id="letter-K" fill-rule="evenodd" d="M0 0H19.5V45.9L59.8 0H83.6L45.5 42.5L84 100H60.6L32 56.7L19.5 70.6V100H0Z"/>
+  <path id="letter-L" fill-rule="evenodd" d="M0 0H19.5V82.5H67.5L62.8 100H27C8.8 100 0 91.4 0 73.1Z"/>
+  <path id="letter-M" fill-rule="evenodd" d="M0 0H24.5L52.6 72.8L80.5 0H105V100H86.5V32.2L60.8 100H44.1L18.5 32.2V100H0Z"/>
+  <path id="letter-N" fill-rule="evenodd" d="M0 0H18.6L64.1 67.4V0H83V100H64.5L18.9 32.6V100H0Z"/>
+  <path id="letter-O" fill-rule="evenodd" d="M48.5 101.7C19.4 101.7 0 80.6 0 50S19.4 -1.7 48.5 -1.7S97 19.4 97 50S77.6 101.7 48.5 101.7ZM48.5 84C65.9 84 77.1 71 77.1 50S65.9 16 48.5 16S19.9 29 19.9 50S31.1 84 48.5 84Z"/>
+  <path id="letter-P" fill-rule="evenodd" d="M0 0H39.5C61.2 0 74.5 12.4 74.5 33.1C74.5 53.4 61.1 66.4 39.5 66.4H19.5V100H0ZM19.5 16.9V49.5H38.2C49 49.5 54.8 43.6 54.8 33.1C54.8 22.8 49 16.9 38.2 16.9Z"/>
+  <path id="letter-Q" fill-rule="evenodd" d="M48.5 101.7C19.4 101.7 0 80.6 0 50S19.4 -1.7 48.5 -1.7S97 19.4 97 50C97 64.4 92.7 76.7 85 85.8L99.7 103.3H77.9L71.9 96.2C64.9 99.8 57.1 101.7 48.5 101.7ZM48.5 84Q55.1 84 60.2 81.9L44.8 63.6H66.7L72.5 70.6C75.5 65.2 77.1 58.2 77.1 50C77.1 29 65.9 16 48.5 16S19.9 29 19.9 50S31.1 84 48.5 84Z"/>
+  <path id="letter-R" fill-rule="evenodd" d="M0 0H40.1C62.2 0 75.2 12.1 75.2 32.1C75.2 46.4 68.8 56.7 56.3 61.4L78.5 100H56.3L36.5 64.3H19.5V100H0ZM19.5 16.9V47.6H39.1C49.6 47.6 55.4 42 55.4 32.1S49.6 16.9 39.1 16.9Z"/>
+  <path id="letter-S" fill-rule="evenodd" d="M40.3 101.7C18.6 101.7 3.3 91.8 0 73.3L18.6 68.3C20.8 79.7 28.8 85 40.9 85C52.5 85 59.1 80.3 59.1 72.6C59.1 66 54 62.7 44.2 60.5L29 57.1C11.4 53.2 2.6 44.2 2.6 28.5C2.6 10.6 17.5 -1.7 39.8 -1.7C59.7 -1.7 73.8 7.6 77 24.3L58.6 29.2C56.4 19.8 49.6 14.9 39.2 14.9C28.5 14.9 22 19.6 22 27C22 33.2 26.5 37 35.9 39L50.2 42.1C69.7 46.3 78.8 54.7 78.8 70.8C78.8 89.5 63.9 101.7 40.3 101.7Z"/>
+  <path id="letter-T" fill-rule="evenodd" d="M0 0H80.3V17.4H49.9V100H30.4V17.4H0Z"/>
+  <path id="letter-U" fill-rule="evenodd" d="M0 0H19.5V60.7C19.5 76.2 26.9 84 41.3 84S63.1 76.2 63.1 60.7V0H82.6V61.1C82.6 87.2 67.8 101.7 41.3 101.7S0 87.2 0 61.1Z"/>
+  <path id="letter-V" fill-rule="evenodd" d="M0 0H20.8L46.5 77.5L72 0H92L57.6 100H34.4Z"/>
+  <path id="letter-W" fill-rule="evenodd" d="M0 0H20.2L38.4 74.1L57.1 0H76L94.9 74.1L113 0H133L105.9 100H85.3L66.4 28.8L47.6 100H27Z"/>
+  <path id="letter-X" fill-rule="evenodd" d="M1.2 0H24.2L43.9 33.8L64 0H86L55.9 48.4L87 100H64.1L42.9 63.7L21.6 100H0L31.1 49.2Z"/>
+  <path id="letter-Y" fill-rule="evenodd" d="M0 0H22L44.8 42.6L67.8 0H89L54.4 61.6V100H34.8V61.6Z"/>
+  <path id="letter-Z" fill-rule="evenodd" d="M1.9 0H75.2V15.9L24.2 83H75.8V100H0V84.1L50.7 17.1H1.9Z"/>
+
+  <path id="letter-a" fill-rule="evenodd" d="M0 79.1C0 64.2 10.7 57.6 27.3 55.6L47.7 53.1V50.2C47.7 43 42.8 38.9 34.1 38.9C25.9 38.9 20.5 42.5 19.2 49.3L2.6 44.9C5.7 32.4 17.1 24.4 34.7 24.4C55 24.4 66 33.8 66 51.4V100H48.2V90.1C43.8 97.6 35.3 101.7 24.5 101.7C9.7 101.7 0 93.3 0 79.1ZM18.4 77.8C18.4 83.9 23.2 87.4 30.6 87.4C40.6 87.4 47.7 80.8 47.7 71V65L30.8 67.4C22.1 68.6 18.4 71.8 18.4 77.8Z"/>
+  <path id="letter-b" fill-rule="evenodd" d="M0 0H18.6V36.2C23 28.8 31.2 24.4 41.5 24.4C61.1 24.4 74.7 40 74.7 63C74.7 86 61.1 101.7 41.5 101.7C31.2 101.7 22.8 97.2 18.2 89.7V100H0ZM37.1 40.6C25.9 40.6 18.5 49.5 18.5 63C18.5 76.5 25.9 85.4 37.1 85.4C48.3 85.4 55.9 76.5 55.9 63C55.9 49.5 48.3 40.6 37.1 40.6Z"/>
+  <path id="letter-c" fill-rule="evenodd" d="M36.9 101.7C14.6 101.7 0 85.9 0 63C0 40.5 14.6 24.4 36.9 24.4C54.4 24.4 66.9 33.7 70.4 48.8L52.8 53.5C50.5 45 44.8 40.4 37 40.4C25.8 40.4 18.8 48.8 18.8 63C18.8 77.1 25.8 85.6 37 85.6C45.2 85.6 51 80.8 53.2 72.1L70.8 76.8C67.1 92 54.8 101.7 36.9 101.7Z"/>
+  <path id="letter-d" fill-rule="evenodd" d="M0 63C0 40 13.6 24.4 33.2 24.4C43.5 24.4 51.7 28.8 56.1 36.2V0H74.7V100H56.5V89.7C51.9 97.2 43.5 101.7 33.2 101.7C13.6 101.7 0 86 0 63ZM37.6 40.6C26.4 40.6 18.8 49.5 18.8 63C18.8 76.5 26.4 85.4 37.6 85.4C48.8 85.4 56.2 76.5 56.2 63C56.2 49.5 48.8 40.6 37.6 40.6Z"/>
+  <path id="letter-e" fill-rule="evenodd" d="M37.5 101.7C15.5 101.7 0 86.3 0 63C0 40.7 15.6 24.4 37 24.4C60 24.4 73.1 41.2 73.1 63V68.5H18.3C19.6 80.1 26.8 86.9 37.8 86.9C46.1 86.9 51.7 83.1 54.9 76.7L71.4 81.1C66.5 94.2 54.4 101.7 37.5 101.7ZM18.6 55.7H54.8C53.5 45.6 47 38.9 37 38.9C27.2 38.9 20.6 45.2 18.6 55.7Z"/>
+  <path id="letter-f" fill-rule="evenodd" d="M12.2 100V41.2H0V26H12.2V22Q12.2 -1 37.5 -1H49V14.5H40.2Q30.8 14.5 30.8 23.1V26H48.8V41.2H30.8V100Z"/>
+  <path id="letter-g" fill-rule="evenodd" d="M1.9 108.2L19.4 103.5C21.5 111.1 27.8 115 37.9 115C49.4 115 55.9 108.4 55.9 96.7V86.6C51.4 93.9 42.9 98.1 32.8 98.1C13.6 98.1 0 83.2 0 61.3C0 39.5 13.6 24.4 32.8 24.4C43.4 24.4 51.4 29 56.2 36.5V26H74.3V95.8C74.3 117.9 60.8 130 37.5 130C18 130 5.4 122.3 1.9 108.2ZM18.8 61.3C18.8 74 25.9 82.2 37.5 82.2C48.7 82.2 56.1 74.1 56.1 61.3C56.1 48.5 48.7 40.3 37.5 40.3C25.9 40.3 18.8 48.5 18.8 61.3Z"/>
+  <path id="letter-h" fill-rule="evenodd" d="M0 0H18.6V36.4C23.4 28.3 31.7 24.4 41.6 24.4C58.5 24.4 68.8 35.7 68.8 53.7V100H50.2V57C50.2 46.6 44.6 40.6 35.3 40.6C25.4 40.6 18.6 47.7 18.6 58.7V100H0Z"/>
+  <path id="letter-i" fill-rule="evenodd" d="M0 5.7a10.8 10.8 0 1 0 21.6 0a10.8 10.8 0 1 0 -21.6 0ZM1.5 26H20.1V100H1.5Z"/>
+  <path id="letter-j" fill-rule="evenodd" d="M13 5.7a10.8 10.8 0 1 0 21.6 0a10.8 10.8 0 1 0 -21.6 0ZM14.5 26H33.1V104Q33.1 128.5 9.2 128.5H0V112.8H5.1Q14.5 112.8 14.5 103.3Z"/>
+  <path id="letter-k" fill-rule="evenodd" d="M0 0H18.6V56.5L46.9 26H69.5L41.5 55.6L70.1 100H47.9L28.5 68.4L18.6 78.9V100H0Z"/>
+  <path id="letter-l" fill-rule="evenodd" d="M0 0H18.6V100H0Z"/>
+  <path id="letter-m" fill-rule="evenodd" d="M0 26H18.1V36.1C22.3 28.4 30.1 24.4 39.3 24.4C49.6 24.4 57 29 60.8 37.1C66.1 28.6 74.8 24.4 85.4 24.4C103.6 24.4 112.7 35.2 112.7 53.4V100H94.1V56.4C94.1 45.9 89.7 40.6 81.3 40.6C72.2 40.6 65.6 47.1 65.6 58.1V100H47V56.4C47 45.9 42.4 40.6 33.9 40.6C24.8 40.6 18.6 47.1 18.6 58.1V100H0Z"/>
+  <path id="letter-n" fill-rule="evenodd" d="M0 26H18.1V36.8C23.4 28.3 31.7 24.4 41.6 24.4C58.5 24.4 68.8 35.7 68.8 53.7V100H50.2V57C50.2 46.6 44.6 40.6 35.3 40.6C25.4 40.6 18.6 47.7 18.6 58.7V100H0Z"/>
+  <path id="letter-o" fill-rule="evenodd" d="M37.7 101.7C15.2 101.7 0 85.8 0 63C0 40.1 15.2 24.4 37.7 24.4S75.4 40.1 75.4 63C75.4 85.8 60.2 101.7 37.7 101.7ZM37.7 85.6C49.4 85.6 56.5 77 56.5 63S49.4 40.5 37.7 40.5S18.9 49 18.9 63S26 85.6 37.7 85.6Z"/>
+  <path id="letter-p" fill-rule="evenodd" d="M0 26H18.2V36.3C22.8 28.8 31.2 24.4 41.5 24.4C61.1 24.4 74.7 40 74.7 63C74.7 86 61.1 101.7 41.5 101.7C31.2 101.7 23 97.2 18.6 89.8V128.5H0ZM37.1 40.6C25.9 40.6 18.5 49.5 18.5 63C18.5 76.5 25.9 85.4 37.1 85.4C48.3 85.4 55.9 76.5 55.9 63C55.9 49.5 48.3 40.6 37.1 40.6Z"/>
+  <path id="letter-q" fill-rule="evenodd" d="M0 63C0 40 13.6 24.4 33.2 24.4C43.5 24.4 51.7 28.8 56.1 36.2V26H74.7V128.5H56.1V89.8C51.7 97.2 43.5 101.7 33.2 101.7C13.6 101.7 0 86 0 63ZM37.6 40.6C26.4 40.6 18.8 49.5 18.8 63C18.8 76.5 26.4 85.4 37.6 85.4C48.8 85.4 56.2 76.5 56.2 63C56.2 49.5 48.8 40.6 37.6 40.6Z"/>
+  <path id="letter-r" fill-rule="evenodd" d="M0 26H18V39.4C21.6 30.3 29 25.2 39.8 25.2H44.9V43.4H37.9C25.9 43.4 18.6 50.8 18.6 63.8V100H0Z"/>
+  <path id="letter-s" fill-rule="evenodd" d="M33.6 101.7C14.4 101.7 2.6 93.4 0 79.9L17.2 75.3C19 83.2 24.8 87.3 34 87.3C42.2 87.3 46.8 84.2 46.8 79.4C46.8 75.1 43.4 72.6 36 71.2L23.2 68.7C9 66 2.1 59 2.1 47.4C2.1 33.9 14.2 24.4 32.8 24.4C49.5 24.4 61 31.6 63.6 44.5L46.8 49C45.2 42.3 40 38.7 32.2 38.7C24.5 38.7 20.1 41.8 20.1 46.4C20.1 50.2 22.9 52.6 29.2 53.8L42.4 56.4C57.9 59.4 64.9 65.9 64.9 78C64.9 92.4 53 101.7 33.6 101.7Z"/>
+  <path id="letter-t" fill-rule="evenodd" d="M12.3 10L30.9 5V26H48.7V41.2H30.9V84.2H51L46.77 100H36.5C20.2 100 12.3 92.2 12.3 76.5V41.2H0V26H12.3Z"/>
+  <path id="letter-u" fill-rule="evenodd" d="M0 26H18.6V69C18.6 79.5 24.2 85.4 33.5 85.4C43.4 85.4 50.2 78.3 50.2 67.3V26H68.8V100H50.7V89.2C45.9 97.3 37.1 101.7 27.2 101.7C10.3 101.7 0 90.3 0 72.3Z"/>
+  <path id="letter-v" fill-rule="evenodd" d="M0 26H19.9L38.1 80L56.4 26H75.5L48 100H27.6Z"/>
+  <path id="letter-w" fill-rule="evenodd" d="M0 26H19.3L32 77.8L46.1 26H63.9L78 77.8L90.9 26H110L88.3 100H69.2L54.8 50.1L40.7 100H21.4Z"/>
+  <path id="letter-x" fill-rule="evenodd" d="M.8 26H22L35.9 49.4L50.4 26H70.6L47.1 61.8L71.1 100H49.9L34.8 74.9L19.9 100H0L24.2 62.5Z"/>
+  <path id="letter-y" fill-rule="evenodd" d="M0 26H20L38.6 78.2L56.1 26H75.4L45.5 106.1C39.4 122.7 32.3 128.5 16.4 128.5H5.5V112.8H14C20.8 112.8 24.2 110.4 26.9 103.3L28.6 98.7Z"/>
+  <path id="letter-z" fill-rule="evenodd" d="M1.4 26H60.6V40L22.4 84.4H61.4V100H0V86L37.9 41.6H1.4Z"/>
+</defs>
+
+<rect width="1600" height="1000" fill="#111213"/>
+<g id="signature">
+  <use id="primary" xlink:href="#symbol" transform="translate(468.7683 311) scale(0.9828) skewX(-15)" fill="#ff531f"/>
+  <g id="wordmark" aria-label="Lathe" fill="#f6f6f2" transform="translate(640.3736 227) scale(1.7405 1.68)">
+    <use xlink:href="#letter-L" x="0"/>
+    <use xlink:href="#letter-a" x="73"/>
+    <use xlink:href="#letter-t" x="146.5"/>
+    <use xlink:href="#letter-h" x="205.5"/>
+    <use xlink:href="#letter-e" x="283.8"/>
+  </g>
+</g>
+
+<rect y="624" width="1600" height="376" fill="#f6f6f2"/>
+<rect y="624" width="480" height="376" fill="#ff531f"/>
+<g id="construction" transform="translate(243 812) scale(0.77)" stroke="#111213" fill="none" stroke-width="1.2987">
+  <path d="M-315.5844 -100h623.3766M-315.5844 0h623.3766M-315.5844 100h623.3766" opacity=".23"/>
+  <g transform="skewX(-15)">
+    <path d="M-128 -244.1558v488.3117M-76 -244.1558v488.3117M-24 -244.1558v488.3117M52 -244.1558v488.3117M128 -244.1558v488.3117" opacity=".23"/>
+    <g opacity=".31">
+      <ellipse cx="-52" cy="0" rx="76" ry="100"/>
+      <ellipse cx="0" cy="0" rx="76" ry="100"/>
+      <ellipse cx="52" cy="0" rx="76" ry="100"/>
+    </g>
+  </g>
+</g>
+<use id="standalone" xlink:href="#symbol" transform="translate(243 812) scale(0.77) skewX(-15)" fill="#111213"/>
+
+<g id="lathe-sans">
+  <g aria-label="Aa" fill="#111213" transform="translate(560 733) scale(1.5954 1.54)">
+    <use xlink:href="#letter-A" x="0"/>
+    <use xlink:href="#letter-a" x="99"/>
+  </g>
+  <g aria-label="Lathe Sans" fill="#111213" transform="translate(891 721) scale(0.3419 0.33)">
+    <use xlink:href="#letter-L" x="0"/>
+    <use xlink:href="#letter-a" x="73"/>
+    <use xlink:href="#letter-t" x="146.5"/>
+    <use xlink:href="#letter-h" x="205.5"/>
+    <use xlink:href="#letter-e" x="283.8"/>
+    <use xlink:href="#letter-S" x="395.4"/>
+    <use xlink:href="#letter-a" x="481.7"/>
+    <use xlink:href="#letter-n" x="559.7"/>
+    <use xlink:href="#letter-s" x="638"/>
+  </g>
+  <g aria-label="Semibold" fill="#747572" transform="translate(1406.0421 736) scale(0.1865 0.18)">
+    <use xlink:href="#letter-S" x="0"/>
+    <use xlink:href="#letter-e" x="88.3"/>
+    <use xlink:href="#letter-m" x="173.4"/>
+    <use xlink:href="#letter-i" x="299.6"/>
+    <use xlink:href="#letter-b" x="334.7"/>
+    <use xlink:href="#letter-o" x="418.4"/>
+    <use xlink:href="#letter-l" x="505.8"/>
+    <use xlink:href="#letter-d" x="536.4"/>
+  </g>
+  <g aria-label="ABCDEFGHIJKLMNOPQRSTUVWXYZ" fill="#111213" transform="translate(891 791) scale(0.2435 0.235)">
+    <use xlink:href="#letter-A" x="0"/>
+    <use xlink:href="#letter-B" x="109"/>
+    <use xlink:href="#letter-C" x="200"/>
+    <use xlink:href="#letter-D" x="309"/>
+    <use xlink:href="#letter-E" x="413.4"/>
+    <use xlink:href="#letter-F" x="501.4"/>
+    <use xlink:href="#letter-G" x="583"/>
+    <use xlink:href="#letter-H" x="695.4"/>
+    <use xlink:href="#letter-I" x="798.4"/>
+    <use xlink:href="#letter-J" x="838.9"/>
+    <use xlink:href="#letter-K" x="926.7"/>
+    <use xlink:href="#letter-L" x="1028.2"/>
+    <use xlink:href="#letter-M" x="1110.7"/>
+    <use xlink:href="#letter-N" x="1237.7"/>
+    <use xlink:href="#letter-O" x="1339.7"/>
+    <use xlink:href="#letter-P" x="1454.7"/>
+    <use xlink:href="#letter-Q" x="1544.2"/>
+    <use xlink:href="#letter-R" x="1662.9"/>
+    <use xlink:href="#letter-S" x="1756.9"/>
+    <use xlink:href="#letter-T" x="1851.2"/>
+    <use xlink:href="#letter-U" x="1947.5"/>
+    <use xlink:href="#letter-V" x="2047.1"/>
+    <use xlink:href="#letter-W" x="2153.1"/>
+    <use xlink:href="#letter-X" x="2301.1"/>
+    <use xlink:href="#letter-Y" x="2403.1"/>
+    <use xlink:href="#letter-Z" x="2507.1"/>
+  </g>
+  <g aria-label="abcdefghijklmnopqrstuvwxyz" fill="#111213" transform="translate(891 833) scale(0.2435 0.235)">
+    <use xlink:href="#letter-a" x="0"/>
+    <use xlink:href="#letter-b" x="86"/>
+    <use xlink:href="#letter-c" x="175.7"/>
+    <use xlink:href="#letter-d" x="261.5"/>
+    <use xlink:href="#letter-e" x="354.2"/>
+    <use xlink:href="#letter-f" x="439.3"/>
+    <use xlink:href="#letter-g" x="501.3"/>
+    <use xlink:href="#letter-h" x="596.6"/>
+    <use xlink:href="#letter-i" x="684.9"/>
+    <use xlink:href="#letter-j" x="713.5"/>
+    <use xlink:href="#letter-k" x="767.6"/>
+    <use xlink:href="#letter-l" x="851.7"/>
+    <use xlink:href="#letter-m" x="891.3"/>
+    <use xlink:href="#letter-n" x="1025"/>
+    <use xlink:href="#letter-o" x="1111.8"/>
+    <use xlink:href="#letter-p" x="1205.2"/>
+    <use xlink:href="#letter-q" x="1295.9"/>
+    <use xlink:href="#letter-r" x="1391.6"/>
+    <use xlink:href="#letter-s" x="1450"/>
+    <use xlink:href="#letter-t" x="1528.4"/>
+    <use xlink:href="#letter-u" x="1595.4"/>
+    <use xlink:href="#letter-v" x="1680.2"/>
+    <use xlink:href="#letter-w" x="1768.7"/>
+    <use xlink:href="#letter-x" x="1893.2"/>
+    <use xlink:href="#letter-y" x="1976.8"/>
+    <use xlink:href="#letter-z" x="2066.7"/>
+  </g>
+  <g aria-label="0123456789" fill="#111213" transform="translate(891 875) scale(0.2435 0.235)">
+    <use xlink:href="#digit-0" x="0"/>
+    <use xlink:href="#digit-1" x="95.4"/>
+    <use xlink:href="#digit-2" x="159"/>
+    <use xlink:href="#digit-3" x="247.7"/>
+    <use xlink:href="#digit-4" x="338"/>
+    <use xlink:href="#digit-5" x="433.6"/>
+    <use xlink:href="#digit-6" x="523.9"/>
+    <use xlink:href="#digit-7" x="614.8"/>
+    <use xlink:href="#digit-8" x="700.2"/>
+    <use xlink:href="#digit-9" x="792.7"/>
+  </g>
+</g>
+</svg>
