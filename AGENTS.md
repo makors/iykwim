@@ -15,6 +15,10 @@ When I say "run `creative/poster/mta`" (or "run `creative/poster`" for all its p
 
 Run each model at `xhigh` reasoning effort unless I name a different level. If a provider has no `xhigh`, use its highest level. `effort` is the level that the subagent really ran at. `size` is the width and height of a picture (for an SVG, from its `viewBox`); the viewer uses it to keep the space before the picture loads. `seconds` is the run time of the subagent thread. `tokens` is all tokens (input, cache, and output) and `cost` is US dollars. Get them from the session log of the subagent (`~/.claude/projects/` or `~/.codex/sessions/`) and the prices in `~/.t3/userdata/usage-model-rates.json`. Leave out a field that you cannot get. Do not guess.
 
+## Writing prompts
+
+When you write a new `prompt.md`, prompt literally like me. Short, casual, the way I type in a chat. For example: "Design me a brand for this. Give me the logo, wordmark, font. That's all. Save it as an SVG." No formal sentences, no lists of requirements, no explaining. If I gave you the words, use my words and change nothing.
+
 Most tasks need no special software. Some prompts name a skill with `$`, for example `$adobe`. Those skills are in `skills/`. Such a task is opt-in: do not include it in "run `creative/poster`" or "run all" unless I say "with skills" or name the task. Before you start, do the "Find" step of the skill on this machine. If it fails, skip the task and tell me. Give each subagent the skill folder with the prompt, and run one trial at a time.
 
 | model | provider | provider model |
