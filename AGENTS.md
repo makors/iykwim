@@ -19,6 +19,8 @@ A deliverable can be a picture, a video (`.mp4`, `.webm`), or a web page or game
 
 For a page or a game, you can add `preview: "runs/.../preview.mp4"` (or a `.png`): the grid shows the preview, and a click opens the real page. Record the preview yourself from the deliverable as it is, 5 to 15 seconds, with no sound. Do not change the deliverable to make it look better.
 
+A task that has `refs/` can run two ways: without the references (the default) and with them. When I say "with references", give each subagent the `refs/` folder and the prompt followed by the line in `refs.md` of the task, copy the deliverables to `runs/<task>/refs/<model>/<n>/`, and add `refs: true` to each line in `viewer/results.js`. Put the same line in `withRefs` of the task in `viewer/tasks.js`. The viewer has a References switch that shows one set or the other.
+
 ## Writing prompts
 
 When you write a new `prompt.md`, prompt literally like me. Read `tasks/creative/poster/*/prompt.md` first: I wrote those, word for word. Copy that voice. This is one of them:

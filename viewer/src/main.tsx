@@ -12,7 +12,18 @@ import {
   source, stats, taskParts, type Pivot, type Run, type Sheet, type Trial,
 } from "./results"
 
-const book = buildSheets(window.RESULTS ?? [])
+// A task can run with its reference images or without them. The switch in the header selects one set.
+const rows = window.RESULTS ?? []
+const canSwitchRefs = rows.some(row => row.refs) && rows.some(row => !row.refs)
+function storedRefs() {
+  try { return localStorage.getItem("iykwim-refs") === "on" } catch { return false }
+}
+const withRefs = canSwitchRefs ? storedRefs() : rows.some(row => row.refs)
+function switchRefs() {
+  try { localStorage.setItem("iykwim-refs", withRefs ? "off" : "on") } catch { /* The switch needs storage. */ }
+  location.reload()
+}
+const book = buildSheets(rows.filter(row => Boolean(row.refs) === withRefs))
 
 // One picture: a trial, or a reference image that came with a prompt.
 type Item = { file: string; name: string; trial?: Trial }
@@ -39,7 +50,7 @@ function pictures(sheet: Sheet) {
     if (!section || section.task !== task) {
       section = { task, runs: [] }
       sections.push(section)
-      const items = window.TASKS?.[task]?.refs?.map(name => ({ name, file: `tasks/${task}/refs/${name}` }))
+      const items = withRefs ? window.TASKS?.[task]?.refs?.map(name => ({ name, file: `tasks/${task}/refs/${name}` })) : undefined
       if (items?.length) {
         section.refs = { task, items, index: groups.length }
         groups.push(section.refs)
@@ -267,6 +278,8 @@ function Brief({ task, refs, open }: { task: string; refs?: Group; open: Open })
   const [whole, setWhole] = useState(false)
   const [long, setLong] = useState(false)
   const body = useRef<HTMLParagraphElement>(null)
+  const note = withRefs ? window.TASKS?.[task]?.withRefs : ""
+  const shown = text && note ? `${text}\n\n${note}` : text
 
   // On a web server the page reads prompt.md itself, so the text is always the one that the models got.
   // A page that you open from a file cannot do this. It shows the copy in tasks.js.
@@ -288,7 +301,7 @@ function Brief({ task, refs, open }: { task: string; refs?: Group; open: Open })
     size.observe(element)
     check()
     return () => size.disconnect()
-  }, [text, whole])
+  }, [shown, whole])
 
   if (!text && !refs) {
     return (
@@ -301,7 +314,7 @@ function Brief({ task, refs, open }: { task: string; refs?: Group; open: Open })
     <div className="brief" role="group" aria-label="Prompt">
       {text && (
         <div className="prompt">
-          <p ref={body} id={`prompt-${task}`} data-whole={whole}>{text}</p>
+          <p ref={body} id={`prompt-${task}`} data-whole={whole}>{shown}</p>
           {(long || whole) && (
             <button aria-expanded={whole} aria-controls={`prompt-${task}`} onClick={() => setWhole(!whole)}>
               {whole ? "Show less" : "Show all"}
@@ -676,10 +689,17 @@ function App() {
           {sheet && <>
             {picker && narrow && <Picker pivot={pivot} sheet={sheet} narrow go={go} />}
             {!picker && pivot === "model" && <ModelName id={sheet.name} />}
-            <ToggleGroup type="single" value={pivot} aria-label="Group the results" onValueChange={switchTo}>
-              <ToggleGroupItem value="task">Tasks</ToggleGroupItem>
-              <ToggleGroupItem value="model">Models</ToggleGroupItem>
-            </ToggleGroup>
+            <div className="controls">
+              {canSwitchRefs && (
+                <button className="refs-switch" role="switch" aria-checked={withRefs} onClick={switchRefs}>
+                  References<span aria-hidden="true" />
+                </button>
+              )}
+              <ToggleGroup type="single" value={pivot} aria-label="Group the results" onValueChange={switchTo}>
+                <ToggleGroupItem value="task">Tasks</ToggleGroupItem>
+                <ToggleGroupItem value="model">Models</ToggleGroupItem>
+              </ToggleGroup>
+            </div>
           </>}
         </div>
       </header>

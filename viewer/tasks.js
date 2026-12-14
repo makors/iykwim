@@ -66,6 +66,8 @@ also dont just copy the amex style!~`,
   },
   "creative/logo/devtool": {
     title: "Branding (Devtool)",
+    refs: ["warp-terminal.jpg", "warp-payroll.jpg", "openai.jpg", "greptile.jpg", "linear.jpg"],
+    withRefs: "refs attached, take inspo (dont lift and copy)",
     prompt: `Design the brand for Lathe, a fast build tool for monorepos.
 
 Make one design system picture: the logo, the wordmark, and the font. That's about it. Keep it simple.

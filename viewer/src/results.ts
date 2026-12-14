@@ -8,13 +8,14 @@ export type Trial = Usage & {
   effort?: string
   size?: [number, number]
   preview?: string
+  refs?: boolean
 }
 
 declare global {
   interface Window {
     RESULTS?: Trial[]
     MODELS?: Record<string, { name?: string; icon?: string }>
-    TASKS?: Record<string, { title?: string; prompt?: string; refs?: string[] }>
+    TASKS?: Record<string, { title?: string; prompt?: string; refs?: string[]; withRefs?: string }>
   }
 }
 
